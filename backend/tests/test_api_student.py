@@ -153,14 +153,14 @@ def test_interest_errors_and_wrong_roles(api):
 # ---------- documents ----------
 
 def test_upload_a_text_resume_returns_new_suggestions(api):
-    api.llm.reply = "Robotics\nComputer vision\nEdge computing"
+    api.llm.reply = "Robotics\nComputer vision"
     text_ = "Built perception software for warehouse robots and trained vision models."
     r = api.post("alex", "/students/me/documents", data={"doc_type": "resume"},
                  files={"file": ("resume.txt", text_.encode(), "text/plain")})
     assert r.status_code == 201, r.text
     body = r.json()
     assert body["doc_type"] == "resume" and body["method"] == "llm" and body["characters"] == len(text_)
-    assert [i["label"] for i in body["suggested"]] == ["Robotics", "Computer vision", "Edge computing"]
+    assert [i["label"] for i in body["suggested"]] == ["Robotics", "Computer vision"]
     assert all(i["status"] == "suggested" and i["source"] in ("resume", "undergrad") for i in body["suggested"])
     doc = api.db.scalar(select(StudentDocument).where(StudentDocument.student_id == "S0126",
                                                       StudentDocument.filename == "resume.txt"))
@@ -172,14 +172,14 @@ def test_upload_a_text_resume_returns_new_suggestions(api):
 
 
 def test_upload_a_pdf(api):
-    api.llm.reply = "Cloud security"
+    api.llm.reply = "Cybersecurity\nCloud computing"
     pdf = make_pdf("Security engineer with cloud experience")
     r = api.post("alex", "/students/me/documents", data={"doc_type": "undergrad_transcript"},
                  files={"file": ("transcript.pdf", pdf, "application/pdf")})
     assert r.status_code == 201, r.text
     doc = api.db.scalar(select(StudentDocument).where(StudentDocument.filename == "transcript.pdf"))
     assert "Security engineer" in doc.text_content and doc.doc_type == "undergrad_transcript"
-    assert [i["label"] for i in r.json()["suggested"]] == ["Cloud security"]
+    assert [i["label"] for i in r.json()["suggested"]] == ["Cybersecurity", "Cloud computing"]
 
 
 def test_upload_rejections(api):

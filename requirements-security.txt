@@ -1,0 +1,2 @@
+# Optional: regenerate the static research figures (backend dependencies also needed).
+matplotlib>=3.10,<4

@@ -1,0 +1,34 @@
+{
+  "date_local": "2026-11-27",
+  "timezone": "America/New_York",
+  "backend": {
+    "command": "python -m pytest -q --tb=short",
+    "cwd": "backend",
+    "passed": 387,
+    "elapsed_seconds": 178.09,
+    "live_ollama_tests": 2,
+    "new_security_tests": 20,
+    "isolated_seeded_database": true,
+    "existing_app_database_reset": false,
+    "warnings": 756,
+    "warning_categories": [
+      "SQLAlchemy Result.tuples deprecation",
+      "short local-development JWT HMAC key"
+    ]
+  },
+  "frontend": {
+    "tests_command": "npm test",
+    "passed": 25,
+    "build_command": "npm run build",
+    "build_passed": true,
+    "node": "24.19.0"
+  },
+  "evidence_checks": {
+    "unique_model_trials": 270,
+    "summary_recomputed": true,
+    "evaluated_code_hashes_match": true,
+    "report_local_links_resolve": true,
+    "client_masked_in_public_reports": true,
+    "figure_visually_reviewed": true
+  }
+}

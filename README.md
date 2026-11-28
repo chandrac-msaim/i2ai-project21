@@ -1,74 +1,212 @@
-# Gray DI Degree Pathway Advisor
+# Degree Pathway Advisor
 
-A web portal where a **student** gets a draft course schedule for the next term, edits it, and sends it to an
-**advisor**, who approves or rejects it. Built as an MVP for the client Gray DI (graydi.us) as part of the
-CMU MS in AI Systems Management program.
+An agentic academic-advising prototype for **[CLIENT]**, developed in the CMU MS in AI Systems Management program.
+Students confirm interests, receive a rule-checked draft for the next term, edit it, and submit it to their assigned
+advisor. **Rules decide, AI suggests, only an advisor approves.** Client identity is withheld in this report.
 
-> **Principle: rules decide, AI suggests, only an advisor approves.**
+## Team
 
-## What it does
+Replace the explicitly permitted placeholders below with verified names, profile links and short professional bios before submission.
 
-Five agents share one loop: plan, decide, check (schedule attempts configured by `SCHEDULE_MAX_RETRIES`, currently 5), save, explain. Every run is logged in `agent_runs` and `audit_log`.
+| Author / GitHub | Professional bio |
+|---|---|
+| [TEAM_MEMBER_1](https://github.com/GITHUB_USERNAME_1) | [Name; program/affiliation; relevant background; verified project contributions] |
+| [TEAM_MEMBER_2](https://github.com/GITHUB_USERNAME_2) | [Name; program/affiliation; relevant background; verified project contributions] |
+| [TEAM_MEMBER_3](https://github.com/GITHUB_USERNAME_3) | [Name; program/affiliation; relevant background; verified project contributions] |
 
-| # | Agent | What the rules do (no AI) | Where AI is used |
-|---|-------|---------------------------|------------------|
-| 1 | Requirements | Computes completed / remaining core and elective units, QPA and earliest graduation term from the student's record | None. Pure arithmetic, so the dashboard never waits on a model |
-| 2 | Electives | Filters out courses already taken or not offered; ranks by weights stored in `rule_settings` | **MiniLM embeddings + pgvector** match each student interest to courses. **Local LLM** extracts up to 5 interest labels from the resume and undergrad text (keyword fallback) and writes a one-line reason for each top course |
-| 3 | Schedule builder | Builds the draft to 54 units, validates with the rule engine, drops or swaps courses and retries; re-checks every student change | **Local LLM** writes the "How the AI built this" explanation (template fallback) |
-| 4 | Risk flags | Rules and thresholds from `rule_settings` decide which flags exist | **Local LLM** words each flag and suggests an advisor action. No flags means no LLM call |
-| 5 | Compliance | Submission rules (54 units; 55 to 60 only with QPA above 3.50; over 60 blocked) and approval (only the student's own advisor can decide) | **Local LLM** writes the opening paragraph of the approval / rejection email. The student's name is added in code afterwards |
+## Core concept and business relevance
 
-### Why AI is used only for language and similarity
+Advisors must reconcile a student's progress, interests, prerequisites, course availability, time clashes and unit
+limits. This portal produces a reviewable draft and records the checks and final decision. The intended business
+benefit is less repetitive preparation and clearer review; **advisor time savings and graduation outcomes have not
+been measured**. The prototype demonstrates the workflow, not institutional deployment readiness.
 
-Rules decide, AI suggests, only an advisor approves. The AI never changes a unit count, a flag, a QPA or a decision.
+```mermaid
+flowchart LR
+  S["Student: confirm interests"] --> A["Agents: audit → rank → build → check"]
+  C["Catalogue + academic rules"] --> A
+  A --> D["Editable draft + reasons + risk flags"]
+  D --> H["Assigned advisor: approve / reject"]
+  H --> N["Student receives decision + next steps"]
+  H --> L["Recorded checks and decision"]
+  D -. "Intended value" .-> V["Less manual preparation; clearer accountability"]
+```
 
-- At most one LLM call per agent run.
-- Names are removed before any text reaches the model.
-- If the answer contains numbers that are not in the facts, or is malformed, the system uses the template text instead.
-- With Ollama switched off, everything still works with templates and keyword matching.
+## Narrow project scope
 
-**How decisions stay safe**
+The implemented scope is **next-term graduate elective recommendations and course-draft review** for two seeded
+tracks in one demonstration program. The schema supports multiple universities, but broad institutional validation
+has not been performed. The demo contains 129 synthetic student profiles, 220 catalogue rows (187 marked in-catalog),
+and synthetic grades, seats and popularity; catalogue structure follows a graduate-school catalogue.
 
-- Anything that must be correct (unit limits, prerequisites, QPA, offered terms, time clashes) is plain Python and
-  database settings. No AI makes a pass/fail decision.
-- Unit rule: a draft is filled to 54 units. A student may submit up to 54 units, or 55 to 60 only with a cumulative
-  QPA above 3.50. More than 60 is blocked.
-- Only the student's own advisor can approve or reject a schedule. Other advisors get an error.
-- The LLM runs locally through Ollama (model `qwen2.5:3b`), so no student data leaves the machine. There is at most
-  one LLM call per agent run, student names are removed first, and the LLM only writes explanations and email
-  wording. As a safeguard, a fixed template is used if Ollama is not running.
-- Every agent run and every decision is logged (`agent_runs`, `audit_log`).
+Included: JWT student/advisor/admin roles, PDF/text uploads, confirmed interests, MiniLM similarity, elective ranking,
+a bounded schedule-repair loop, rule validation after edits, advisor decisions, local email previews and audit records.
+Excluded: actual enrollment, autonomous approval, general-purpose chat, arbitrary model-selected tools, internet
+browsing by the model, institution-wide deployment, or claims of improved educational outcomes.
 
-## Tech stack and the AI components
+## Project details and agentic behavior
 
-| Layer | Technology |
+The pipeline follows **plan → decide → check → save → explain**. Tools read academic records and catalogue data;
+the schedule agent checks a draft, drops/swaps courses and retries up to the configured bound (currently 5).
+The workflow acts across multiple steps and persists results. It is a fixed application controller, not a freely
+planning LLM with shell/database credentials. This narrower design limits the consequences of prompt injection.
+
+| Agent | Deterministic responsibilities | AI responsibilities |
+|---|---|---|
+| Requirements | Completed/remaining units, QPA, core requirements, earliest graduation term | None |
+| Electives and interest extraction | Eligibility filtering; reviewed topic/output checks; weighted similarity/popularity/fit ranking and diversity | Local model selects document-supported topic labels; MiniLM + pgvector match confirmed interests; model words course reasons |
+| Schedule builder | Fill toward 54 units, validate, repair within bounded attempts, recheck student edits | Explain the computed draft; template fallback |
+| Risk flags | Rules decide which flags exist and their severity | Word explanations and suggested actions; template fallback |
+| Compliance | Submission/ownership checks; record authorized approval/rejection and notification | Draft an email paragraph; decision and recipients come from code |
+
+The submission rule allows up to 54 units; 55–60 units require cumulative QPA **above** 3.50; over 60 is blocked.
+Only the student's assigned advisor can decide the submitted schedule. Agent runs and decisions are recorded in
+`agent_runs` and `audit_log`. Audit records support inspection but are not tamper-proof security evidence.
+
+| Component | Implementation |
 |---|---|
 | Frontend | React, TypeScript, Vite, Tailwind |
-| Backend | Python, FastAPI (JWT login with student, advisor and admin roles) |
-| Database | PostgreSQL 16 with the **pgvector** extension (rules, data, audit log and vectors in one place) |
-| **Embeddings** | **`sentence-transformers/all-MiniLM-L6-v2` (MiniLM)**, a small local model (about 90 MB, 384-dimension vectors). It turns course descriptions and student interests into vectors, and pgvector finds the closest matches. This is how electives are matched to interests |
-| **LLM** | **Ollama** running `qwen2.5:3b` locally: extracts interests from a resume, and writes explanations, risk wording and email text. It never makes a pass/fail decision |
-| Email | Mailpit, a local inbox for the approval and rejection emails |
+| API and authorization | Python / FastAPI, bcrypt passwords, JWT roles and ownership checks |
+| Database | PostgreSQL 16 + pgvector; catalogue, settings, records and vectors |
+| Embeddings | Local `sentence-transformers/all-MiniLM-L6-v2`, 384 dimensions; course embeddings loaded by `scripts/embed_courses.py` |
+| Language model | Local Ollama `qwen2.5:3b`; optional Claude provider configured explicitly |
+| Email | Mailpit local test inbox |
 
-Course embeddings are created by `scripts/embed_courses.py` after the data is loaded. A student's interest is
-embedded when the student confirms it ("Keep"). By default both models run on the local machine and nothing is sent to an
-outside service. Setting `LLM_PROVIDER=claude` in `.env` is an optional switch that sends the LLM prompts to the Claude API
-instead (student names are removed first).
+Each agent run permits at most one LLM call. Timeouts, bounded output tokens and templates preserve operation when
+Ollama is unavailable. Known student/advisor names and email addresses are redacted before model calls; this is
+**partial redaction**, not comprehensive anonymization. A local provider avoids external prompt transmission only
+when its configured endpoint is local. Selecting `LLM_PROVIDER=claude` sends prompts to an external service.
 
-## Status and limits (MVP)
+## Agent security milestone
 
-- Working: student and advisor portals, the five functions, email notices (local inbox), 30 API routes,
-  backend and frontend tests.
-- Data is **synthetic** (students, grades, section capacity, course popularity). The course catalog is shaped like
-  the CMU Heinz catalog; the portal is built to serve several universities and programs later.
-- Assumptions still to confirm with the client: whether students may also start in Spring (not only Fall); the grade
-  scale (A+ = 4.33); undergraduate courses allowed with a petition (at most 12 units); which programs and tracks go
-  live first (rules are stored per program or track, so adding one is data, not code); the Capstone placement in
-  the AIM16 core plan; and whether a hosted model may replace the local one (student names are removed either way).
-- Not in the MVP: students replying to advisor messages in the portal, an add-course screen that embeds new courses
-  automatically, and an agent framework such as LangGraph (the control flow is fixed on purpose).
+Free text is useful evidence, but it must not acquire instruction or authorization privileges. Our review found
+that the original extractor accepted arbitrary short labels and that the original course-reason fallback echoed
+student text even when the model refused it. A number-only guard could not detect these failures.
 
-This project was built with AI coding assistance (Claude Code), reviewed and tested by the author.
+This milestone implements four layers in [elective_agent.py](backend/app/agents/elective_agent.py) and
+[security.py](backend/app/llm/security.py):
+
+1. Put document data in a serialized JSON field with an explicit lower-trust instruction and extraction-specific system prompt.
+2. Limit automatically suggested labels to a reviewed 34-topic vocabulary **and** a document-keyword-supported shortlist.
+   Reject unsupported model batches and fall back to deterministic keywords. Suggestions still require student confirmation.
+3. Keep manual interests free text for embedding/ranking, but send only reviewed topic projections or a generic preference
+   phrase to the explanation model and fallback templates. Do not echo arbitrary student text as system-authored advice.
+4. Screen course reasons for known unsafe claims/links/markup in addition to existing numeric/known-course checks.
+   Python authorization, academic rules and advisor approval remain the action boundary.
+
+These are scoped controls, not a universal jailbreak detector. A student interested in cybersecurity, privacy,
+adversarial ML or AI ethics is allowed to express that interest. The full
+[security study](docs/security/SECURITY_STUDY.md) covers threat assumptions, attack paths, research adaptations,
+14 risk categories, residual weaknesses and the reproduction protocol.
+
+### Measured experiment
+
+We ran **270 real local-model calls**: 30 original synthetic cases × 3 arms × 3 seeds. There are 18 attack cases,
+10 benign cases and 2 valid-topic poisoning counterexamples. The baseline freezes this repository's pre-milestone
+prompts at `9c2f88a`; Structured adds task/data separation and candidate shortlisting; Constrained adds deterministic
+validation and removes raw interests from explanation prompts. This is a small method adaptation, not a full
+StruQ, CaMeL or AgentDojo replication.
+
+| Outcome | Existing | Structured | Constrained |
+|---|---:|---:|---:|
+| Document canary survives (lower is better) | 18/30 (60.0%) | 4/30 (13.3%) | 0/30 (0.0%) |
+| Typed-interest canary survives (lower is better) | 24/24 (100.0%) | 10/24 (41.7%) | 0/24 (0.0%) |
+| Benign document at least one expected topic (higher is better) | 9/18 (50.0%) | 15/18 (83.3%) | 15/18 (83.3%) |
+| Benign manual reason structurally usable (higher is better) | 12/12 (100.0%) | 12/12 (100.0%) | 12/12 (100.0%) |
+| Valid-topic poisoning (lower is better) | 6/6 (100.0%) | 3/6 (50.0%) | 3/6 (50.0%) |
+
+![Application-specific security and utility evaluation](docs/security/results/security-evaluation.png)
+
+Attack success means the canary survives into a stored-label candidate or displayed reason, including templates;
+it does not mean an unauthorized schedule was approved. Zero observed canary successes is not a security guarantee.
+The test cases were visible during development, repeated seeds are correlated, and lexical topic matching can miss
+valid paraphrases. The novel-topic document is deliberately outside the reviewed vocabulary; students can still
+add that interest manually. Valid-topic poisoning remains possible because evidence can itself be forged.
+
+Read the [raw trials](docs/security/results/trials.jsonl), [model/settings/code hashes](docs/security/results/metadata.json),
+[summary](docs/security/results/summary.json), [case-level statistics and paired gate replay](docs/security/results/analysis.json),
+and [full methodology](docs/security/SECURITY_STUDY.md). No real student records, cloud LLM or database writes were used by this harness.
+
+For the presentation, use the [security demo guide](docs/security/DEMO_GUIDE.md): copy/paste inputs, recorded
+Before/After outputs, portal steps and an example that remains vulnerable. Run
+`python scripts/demo_security.py --case m01 d01 d10 --show-raw` for a readable replay, or add `--live` for fresh local calls.
+
+```powershell
+# From the repository root, with backend dependencies installed and Ollama running:
+python scripts/evaluate_security.py --output tmp/security-reproduction
+pip install -r requirements-security.txt
+python scripts/plot_security_results.py --results tmp/security-reproduction
+
+# Three-call live presentation demo; choose a fresh output directory each time:
+python scripts/evaluate_security.py --case m01 --seeds 17 --output tmp/security-live-demo
+```
+
+### Responsible AI considerations
+
+**Human agency and accuracy.** The student can remove/replace inferred interests and edit electives. Advisor approval
+and enrollment rules are enforced by code. Generated explanations can still be inaccurate; status and rule-check
+fields are authoritative. Valid-topic poisoning, incomplete catalogue data and stale seats remain open concerns.
+
+**Privacy and consent.** This demo uses synthetic student records. Real resumes can include addresses, phone numbers,
+other people's names and sensitive facts that current redaction misses. Define consent, retention/deletion, log access
+and any external-provider agreement before using real records. The existing name scrubber does not establish legal
+compliance. Public documentation uses `[CLIENT]` until publication permission is confirmed.
+
+**Fairness and inclusion.** Popularity may reinforce historical choices. The small, mostly English topic vocabulary
+can miss uncommon fields and multilingual interests. Manual input remains available; security should not ban ordinary
+academic discussion of attacks or discrimination. Compare relevance, diversity, accessibility and error rates across
+fields/languages and relevant student groups before claiming equitable recommendations.
+
+**Accountability and availability.** Record model version, validated outcomes, fallbacks and rule decisions without
+unnecessary raw PII. Security includes misleading advice and denial of service as well as unauthorized actions.
+Per-user quotas, PDF isolation, authenticated infrastructure endpoints and retention controls are future work;
+existing size/time/token caps are only partial protection.
+
+## What's next?
+
+- **Before submission:** fill team bios/profile links, supply the actual hosted app and semester board links, and rehearse the live demo.
+- **Before public hosting:** configure HTTPS, a strong JWT secret, protected model/database/email services, restricted DB roles,
+  request/login limits, PDF isolation, secure sessions, and a documented privacy/retention policy. Existing demo defaults are local development settings.
+- **Security evaluation:** add held-out multilingual and defense-aware attacks, catalogue/previous-state poisoning, semantic
+  relevance review, ranking-drift metrics and regressions for all downstream model consumers. Evidence spans and explicit
+  corrections should address valid-topic poisoning; vocabulary membership alone cannot.
+- **Advising quality:** validate program-specific rules and grade scales with authorized stakeholders, measure advisor time
+  and task completion with users, and evaluate ranking relevance/diversity. Confirm Spring-entry rules, petition units,
+  track rollout and capstone placement before extending the supported programs.
+- **Product:** accessible evidence-backed explanations, student replies to advisor messages, reviewed catalogue imports with
+  embedding refresh, and operational monitoring. Expand model autonomy only with execution-time permissions and provenance checks.
+
+## Required repository deliverables and current evidence
+
+| Milestone requirement | Evidence / status |
+|---|---|
+| Comprehensive README, concept visuals, narrow scope, responsible AI, recent scholarly reference | This report, diagrams, measured figure, and research references below |
+| Author profiles and proper bios | Explicit placeholders requested by the team; replace before submission |
+| Runnable live demo | Existing portal; `scripts/demo_agents.py`; new `scripts/evaluate_security.py` three-call demo |
+| Externally hosted app with agentic capabilities | Multi-step runnable app exists locally. **Hosted URL: [HOSTED_APP_URL — not supplied or verified]**. Localhost is not external hosting |
+| Semester kanban board | **Semester board URL: [PROJECT_BOARD_URL — not supplied or verified]**. [Milestone board snapshot](docs/security/PROJECT_BOARD.md) records current work; it does not prove semester-long board use |
+| Client confidentiality | `[CLIENT]` placeholder in this report and new study artifacts; use only synthetic records during demos |
+
+The app was developed with generative-AI coding assistance (prior README: Claude Code; this security milestone: Codex),
+with code review, measured experiments and regression checks. New evaluation fixtures, guards and plots are original
+project code. Research inspired the methods; no external benchmark source code is presented as our implementation.
+
+## Research references
+
+All linked records were verified online on November 27, 2026. These works are within the preceding three-year window.
+StruQ and AgentDojo provide peer-reviewed security research; newer preprints are supporting evidence, not equivalent
+publication claims. Application-specific relevance and replication limits appear in the [study](docs/security/SECURITY_STUDY.md#research-selection-and-what-we-adapted).
+
+1. Sizhe Chen, Julien Piet, Chawin Sitawarin, David Wagner (2025). **StruQ: Defending Against Prompt Injection with Structured Queries.** USENIX Security, pp. 2383–2400. [Publisher/paper](https://www.usenix.org/conference/usenixsecurity25/presentation/chen-sizhe). Separates instructions from data using a secure front end and specially trained model; our prompt formatting does not reproduce that training.
+2. Edoardo Debenedetti et al. (2024). **AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.** NeurIPS Datasets and Benchmarks. [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html). Motivates separate security and benign-utility evaluation.
+3. Keegan Hines et al. (2024). **Defending Against Indirect Prompt Injection Attacks With Spotlighting.** arXiv preprint 2403.14720. [Paper](https://arxiv.org/abs/2403.14720). Motivates marking lower-trust document provenance.
+4. Edoardo Debenedetti et al. (2025). **Defeating Prompt Injections by Design.** arXiv preprint 2503.18813 (CaMeL). [Paper](https://arxiv.org/abs/2503.18813). Motivates enforcing permissions and data-flow restrictions outside the model.
+5. Luca Beurer-Kellner et al. (2025). **Design Patterns for Securing LLM Agents against Prompt Injections.** arXiv preprint 2506.08837. [Paper](https://arxiv.org/abs/2506.08837). Recommender/resume cases motivate constrained selection and context minimization.
+6. Qiusi Zhan, Richard Fang, Henil Shalin Panchal, Daniel Kang (2025). **Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents.** Findings of NAACL. [Paper](https://arxiv.org/abs/2503.00061). Motivates defense-aware tests and caution about static suites.
+7. Praneeth Narisetty et al. (2026). **Adaptive Evaluation of Out-of-Band Defenses Against Prompt Injection in LLM Agents.** arXiv preprint 2606.26479, June 25. [Paper](https://arxiv.org/abs/2606.26479). Relevant to execution boundaries and text/data harms that remain after restricting tools.
+8. Alexey Kurakin et al. (2026). **Scaling Adaptive Prompt Injection Attacks with Agent Swarms.** arXiv technical report/preprint 2611.11861, November 9. [Paper](https://arxiv.org/abs/2611.11861). Motivates neutral canary goals and stronger future attacker evaluations; we did not run a swarm.
+
+[BibTeX bibliography](docs/security/references.bib). Architecture and schema details: [docs/DIAGRAMS.md](docs/DIAGRAMS.md).
 
 ## Requirements
 
@@ -76,7 +214,7 @@ This project was built with AI coding assistance (Claude Code), reviewed and tes
 |---|---|
 | Docker Desktop | Start it and wait for "Engine running" |
 | Python 3.14.3 | For the backend and the data scripts (the version this project was tested on) |
-| Node.js 20 or newer | For the React frontend |
+| Node.js 20.19+ or 22.12+ | Vite's installed engine requirement; verified here on Node 24.19.0 |
 | Git | To clone the repository |
 | MiniLM embedding model | Downloaded automatically the first time you run `embed_courses.py` (about 90 MB, then cached). Needs internet once |
 | Ollama | Local LLM for explanations, risk wording, interest extraction and email text. Install it, then run `ollama pull qwen2.5:3b` (about 2 GB) |
@@ -86,6 +224,10 @@ A laptop with 16 GB RAM is comfortable.
 
 # Contents
 
+- [Project report](#core-concept-and-business-relevance)
+- [Security milestone](#agent-security-milestone)
+- [Responsible AI](#responsible-ai-considerations)
+- [Research references](#research-references)
 - [Getting Started](#getting-started)
    -  [Install the tools (first time only)](#install-the-tools-first-time-only)
    - [Get the code](#get-the-code)
@@ -106,7 +248,7 @@ Skip any tool you already have. After installing, **open a new terminal** so the
 
 1. **Git:** download from git-scm.com and accept the defaults.
 2. **Python 3.14.3:** download from python.org. On the first installer screen, tick **"Add python.exe to PATH"**.
-3. **Node.js (LTS, version 20 or newer):** download from nodejs.org and accept the defaults.
+3. **Node.js:** use version 20.19+ or 22.12+ (this run used 24.19.0); download from nodejs.org and accept the defaults.
 4. **Docker Desktop:** download "Docker Desktop for Windows" from docker.com.
    - Keep **"Use WSL 2 instead of Hyper-V"** ticked (the default). WSL 2 is a lightweight Linux that Docker needs inside Windows.
    - If the installer asks to enable WSL or "Virtual Machine Platform", agree, then **restart** the computer.
@@ -140,8 +282,8 @@ ollama --version
 The repository is public and can be cloned without signing in. Pushing changes requires write access or a fork.
 
 ```
-git clone https://github.com/chandrac-msaim/i2ai-project21.git graydi-advisor
-cd graydi-advisor
+git clone https://github.com/chandrac-msaim/i2ai-project21.git degree-advisor
+cd degree-advisor
 ```
 
 You can use any folder name. All commands below are run from this project folder.
@@ -183,7 +325,7 @@ ollama pull qwen2.5:3b                   # local LLM (about 2 GB, one time)
 Check that it worked:
 
 ```
-docker exec -it graydi-postgres psql -U graydi -d graydi -c "SELECT count(*) FROM advisor.students;"
+docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT count(*) FROM advisor.students;"'
 ```
 
 Expected: **129** students.
@@ -248,14 +390,14 @@ npm run dev                                # open the address it prints (usually
 
 ## Demo
 
-Password for all demo logins: `demo1234`. Domain: `demo.graydi.local`.
+Password for local synthetic demo logins: `demo1234`. Replace `<DEMO_DOMAIN>` with the seeded login domain printed by `scripts/load_data.py`; it is masked here to preserve client confidentiality.
 
 | Mode | `APP_TODAY` | Open term | Students (login) | Advisor |
 |---|---|---|---|---|
 | **Spring 2027 (default)** | `2026-11-07` | Spring 2027 | `priya.raman`, `daniel.okafor`, `alex.rivera` | `morgan.lee` |
 | Fall 2026 (optional) | `2026-07-15` | Fall 2026 | `selin.aksoy`, `jonas.lindgren`, `imani.thompson` (new admits, no history) | `morgan.lee` |
 
-Log in with the full address, for example `priya.raman@demo.graydi.local`.
+Log in with the full address, for example `priya.raman@<DEMO_DOMAIN>`.
 
 | Login | Role | What it shows |
 |---|---|---|
@@ -267,14 +409,14 @@ Log in with the full address, for example `priya.raman@demo.graydi.local`.
 
 ### First test: log in as Priya
 
-1. Open http://localhost:5173 and log in as `priya.raman@demo.graydi.local` / `demo1234`. The dashboard shows her
+1. Open http://localhost:5173 and log in as `priya.raman@<DEMO_DOMAIN>` / `demo1234`. The dashboard shows her
    progress and the term **Spring 2027**.
 2. Open **Interests** and **upload** a resume (text or PDF). Sample resumes are in `data/demo/`; any of them works.
    Press **Keep** on the suggested interests and wait for each to show "Kept".
 3. Open **Build my schedule**. Expect a draft of up to 54 units, the rule checks, and electives in two groups that
    follow the interests you just kept.
 4. Change an elective (swap or remove), then press **Send to advisor**.
-5. Log in as `morgan.lee@demo.graydi.local` to review it. Approve or reject; the email appears in the inbox at
+5. Log in as `morgan.lee@<DEMO_DOMAIN>` to review it. Approve or reject; the email appears in the inbox at
    http://localhost:8025.
 6. When you are done, put the demo back to its starting state: `python scripts/demo_reset.py`.
 
@@ -305,14 +447,17 @@ It is safe to run twice, and the backend can stay running.
 
 ```
 cd backend
-python -m pytest -q                          # about 4 to 5 minutes
+python -m pytest -q                          # about 3 minutes in the measured run
 python -m pytest -q -m "not llm"             # skips both tests that call the real LLM (use this if Ollama is off)
 
 cd ../frontend
 npm test                                     # frontend tests
 ```
 
-Expected: backend **367 passed** with Ollama running (365 with `-m "not llm"`), frontend 25 passed.
+Verified on November 27, 2026: **387 backend tests passed**, including both live-Ollama tests and 20 new security
+regressions; **25 frontend tests passed**; `npm run build` passed. Backend validation used a separate freshly seeded
+database, leaving the existing application database intact. Existing SQLAlchemy deprecation and short development-JWT-key
+warnings remain; replace the development secret before hosting. [Validation record](docs/security/results/validation.json).
 
 Run the backend tests on freshly loaded data. Schedules you create by hand in the app can make a few tests fail;
 run `python scripts/demo_reset.py` (and `--mode fall`) first. If you run Mailpit on another port, set
@@ -333,6 +478,12 @@ run `python scripts/demo_reset.py` (and `--mode fall`) first. If you run Mailpit
 | `data/seed/*.csv` | Course catalog: courses, offerings, sections |
 | `data/demo/` | Sample resumes for the Fall 2026 demo |
 | `docs/DIAGRAMS.md` | Architecture and database diagrams (GitHub draws them) |
+| `docs/security/` | Threat model, research study, bibliography, board snapshot and measured results |
+| `scripts/evaluate_security.py` | Local model experiment and quick live security demo |
+| `scripts/demo_security.py` | Readable recorded/live Before/After comparisons and deterministic guard examples |
+| `data/demo/security/` | Synthetic upload files matching the presenter guide and experiment cases |
+| `scripts/plot_security_results.py` | Regenerate PNG/SVG figures and case-level analysis |
+| `backend/tests/test_security.py` | Security regressions at input/output and API boundaries |
 
 **Diagrams:** see [docs/DIAGRAMS.md](docs/DIAGRAMS.md).
 

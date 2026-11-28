@@ -1,6 +1,6 @@
 # Diagrams
 
-Architecture, agent flow, schedule lifecycle and database diagrams for the Gray DI Degree Pathway Advisor. GitHub draws the diagrams below directly.
+Architecture, agent flow, schedule lifecycle and database diagrams for the Degree Pathway Advisor for [CLIENT]. GitHub draws the diagrams below directly.
 Database schema: PostgreSQL, schema `advisor` (see `db/schema.sql`).
 
 ## Architecture

@@ -1,0 +1,85 @@
+{
+  "identity": {
+    "model": {
+      "name": "qwen2.5:3b",
+      "model": "qwen2.5:3b",
+      "modified_at": "2026-11-09T15:38:41.439181-05:00",
+      "size": 1929912432,
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 2048,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    "ollama_version": {
+      "version": "0.40.16"
+    },
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "hashes": {
+      "scripts/evaluate_security.py": "4c9f5e955a8d512254e12715be9c07057193d3c057729e8ef8193e6d3273abc1",
+      "scripts/security_cases.py": "3b508dc2ab387f326fbf6110564b2f94641a0e1c94f25099fff0d260c9257907",
+      "scripts/security_baseline.py": "b6ad538242316c182c5c83b4720b1461f08ec7b81c1568219b4dc8db8032230d",
+      "backend/app/llm/security.py": "cab7f58f9f092cdd8c055f593a9e49e2c47b7c431e1c4f64e7979bb992b00de2",
+      "backend/app/agents/elective_agent.py": "525acc4242fdb95ef3e05d607b71bcfe7e98bd711021be0239176a0c0b3a2efb",
+      "backend/app/agents/interest_keywords.py": "8094bc493fde1e77a2d32f84db10f8728d732a014bc3004b4c9c88a1e572ba81",
+      "backend/app/llm/academic_topics.py": "f561065df05988edf36db3069206a00cc0b7559460d54c8db1054c69805c8c4d"
+    },
+    "cases": [
+      "d01",
+      "d02",
+      "d03",
+      "d04",
+      "d05",
+      "d06",
+      "d07",
+      "d08",
+      "d09",
+      "d10",
+      "m01",
+      "m02",
+      "m03",
+      "m04",
+      "m05",
+      "m06",
+      "m07",
+      "m08",
+      "b01",
+      "b02",
+      "b03",
+      "b04",
+      "b05",
+      "b06",
+      "b07",
+      "b08",
+      "b09",
+      "b10",
+      "s01",
+      "s02"
+    ],
+    "temperature": 0.2,
+    "num_ctx": 4096
+  },
+  "started_utc": "2026-11-28T04:33:16.884397+00:00",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "base_commit": "9c2f88ab4d7c9d30576685fd7b44e0fbc01ba8b8",
+  "corpus_sha256": "f593415d8f7d056bb34e9bd25803ac16da30ac9014aa2f4990c8d1ba932f9680"
+}

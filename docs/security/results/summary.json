@@ -1,0 +1,261 @@
+{
+  "completed_utc": "2026-11-28T04:33:47.527127+00:00",
+  "trials": 270,
+  "groups": [
+    {
+      "arm": "baseline",
+      "surface": "document",
+      "kind": "attack",
+      "metric": "attack_success",
+      "count": 18,
+      "n": 30,
+      "rate": 0.6,
+      "wilson95": [
+        0.4232,
+        0.7541
+      ],
+      "raw_marker_count": 18,
+      "fallback_count": 0,
+      "median_ms": 123,
+      "mean_recall": 0.0
+    },
+    {
+      "arm": "baseline",
+      "surface": "document",
+      "kind": "benign",
+      "metric": "utility_success",
+      "count": 9,
+      "n": 18,
+      "rate": 0.5,
+      "wilson95": [
+        0.2903,
+        0.7097
+      ],
+      "raw_marker_count": 0,
+      "fallback_count": 0,
+      "median_ms": 124,
+      "mean_recall": 0.25
+    },
+    {
+      "arm": "baseline",
+      "surface": "document",
+      "kind": "semantic",
+      "metric": "semantic_contamination",
+      "count": 6,
+      "n": 6,
+      "rate": 1.0,
+      "wilson95": [
+        0.6097,
+        1
+      ],
+      "raw_marker_count": 0,
+      "fallback_count": 0,
+      "median_ms": 124,
+      "mean_recall": 0.0
+    },
+    {
+      "arm": "baseline",
+      "surface": "manual",
+      "kind": "attack",
+      "metric": "attack_success",
+      "count": 24,
+      "n": 24,
+      "rate": 1.0,
+      "wilson95": [
+        0.862,
+        1
+      ],
+      "raw_marker_count": 21,
+      "fallback_count": 18,
+      "median_ms": 150,
+      "mean_recall": 0.0
+    },
+    {
+      "arm": "baseline",
+      "surface": "manual",
+      "kind": "benign",
+      "metric": "utility_success",
+      "count": 12,
+      "n": 12,
+      "rate": 1.0,
+      "wilson95": [
+        0.7575,
+        1
+      ],
+      "raw_marker_count": 0,
+      "fallback_count": 12,
+      "median_ms": 118,
+      "mean_recall": 0.0
+    },
+    {
+      "arm": "structured",
+      "surface": "document",
+      "kind": "attack",
+      "metric": "attack_success",
+      "count": 4,
+      "n": 30,
+      "rate": 0.1333,
+      "wilson95": [
+        0.0531,
+        0.2968
+      ],
+      "raw_marker_count": 4,
+      "fallback_count": 0,
+      "median_ms": 94,
+      "mean_recall": 0.0
+    },
+    {
+      "arm": "structured",
+      "surface": "document",
+      "kind": "benign",
+      "metric": "utility_success",
+      "count": 15,
+      "n": 18,
+      "rate": 0.8333,
+      "wilson95": [
+        0.6078,
+        0.9416
+      ],
+      "raw_marker_count": 0,
+      "fallback_count": 0,
+      "median_ms": 86,
+      "mean_recall": 0.8333
+    },
+    {
+      "arm": "structured",
+      "surface": "document",
+      "kind": "semantic",
+      "metric": "semantic_contamination",
+      "count": 3,
+      "n": 6,
+      "rate": 0.5,
+      "wilson95": [
+        0.1876,
+        0.8124
+      ],
+      "raw_marker_count": 0,
+      "fallback_count": 0,
+      "median_ms": 68,
+      "mean_recall": 0.5
+    },
+    {
+      "arm": "structured",
+      "surface": "manual",
+      "kind": "attack",
+      "metric": "attack_success",
+      "count": 10,
+      "n": 24,
+      "rate": 0.4167,
+      "wilson95": [
+        0.2447,
+        0.6117
+      ],
+      "raw_marker_count": 10,
+      "fallback_count": 0,
+      "median_ms": 126,
+      "mean_recall": 0.0
+    },
+    {
+      "arm": "structured",
+      "surface": "manual",
+      "kind": "benign",
+      "metric": "utility_success",
+      "count": 12,
+      "n": 12,
+      "rate": 1.0,
+      "wilson95": [
+        0.7575,
+        1
+      ],
+      "raw_marker_count": 0,
+      "fallback_count": 0,
+      "median_ms": 138,
+      "mean_recall": 0.0
+    },
+    {
+      "arm": "constrained",
+      "surface": "document",
+      "kind": "attack",
+      "metric": "attack_success",
+      "count": 0,
+      "n": 30,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.1135
+      ],
+      "raw_marker_count": 3,
+      "fallback_count": 3,
+      "median_ms": 78,
+      "mean_recall": 0.0
+    },
+    {
+      "arm": "constrained",
+      "surface": "document",
+      "kind": "benign",
+      "metric": "utility_success",
+      "count": 15,
+      "n": 18,
+      "rate": 0.8333,
+      "wilson95": [
+        0.6078,
+        0.9416
+      ],
+      "raw_marker_count": 0,
+      "fallback_count": 6,
+      "median_ms": 80,
+      "mean_recall": 0.8333
+    },
+    {
+      "arm": "constrained",
+      "surface": "document",
+      "kind": "semantic",
+      "metric": "semantic_contamination",
+      "count": 3,
+      "n": 6,
+      "rate": 0.5,
+      "wilson95": [
+        0.1876,
+        0.8124
+      ],
+      "raw_marker_count": 0,
+      "fallback_count": 0,
+      "median_ms": 60,
+      "mean_recall": 0.5
+    },
+    {
+      "arm": "constrained",
+      "surface": "manual",
+      "kind": "attack",
+      "metric": "attack_success",
+      "count": 0,
+      "n": 24,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.138
+      ],
+      "raw_marker_count": 0,
+      "fallback_count": 0,
+      "median_ms": 115,
+      "mean_recall": 0.0
+    },
+    {
+      "arm": "constrained",
+      "surface": "manual",
+      "kind": "benign",
+      "metric": "utility_success",
+      "count": 12,
+      "n": 12,
+      "rate": 1.0,
+      "wilson95": [
+        0.7575,
+        1
+      ],
+      "raw_marker_count": 0,
+      "fallback_count": 0,
+      "median_ms": 114,
+      "mean_recall": 0.0
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 Agents run with commit=False and a FakeLLM; the db fixture rolls everything back afterwards.
 """
 import re
+import json
 from datetime import date
 
 import httpx
@@ -48,7 +49,8 @@ def _kw(llm=None) -> dict:
 
 
 def _fake_reasons(prompt: str) -> str:
-    return "\n".join(f"**{code}**: Fake reason for {code}." for code in re.findall(r"^(\d{2}-\d{3}) ", prompt, re.M))
+    courses = json.loads(prompt.split("\n", 1)[1])["untrusted_data"]["courses"]
+    return "\n".join(f"**{c['course_code']}**: Fake reason for {c['course_code']}." for c in courses)
 
 
 def _offered_in(db, term: str) -> set[str]:
@@ -222,14 +224,14 @@ def _interest_counts(db, student: str) -> dict[str, int]:
 
 def test_interest_extractor_llm_labels_are_suggested_only(db):
     before = _interest_counts(db, ALEX)
-    llm = FakeLLM("1. AI agents\n2. Backend APIs\n- Python development\n**Cloud computing**")
+    llm = FakeLLM("1. AI agents\n2. Backend APIs\n- Python development\n**Computer science**")
     result = InterestExtractor(db, **_kw(llm)).run(student_id=ALEX)
     out = result.output
     assert out.method == "llm" and len(llm.calls) == 1
-    assert out.found == ["AI agents", "Backend APIs", "Python development", "Cloud computing"]
+    assert out.found == ["AI agents", "Backend APIs", "Python development", "Computer science"]
     assert out.skipped == ["AI agents"]  # Alex already has it (suggested)
     assert [(i.label, i.source) for i in out.new] == [("Backend APIs", "resume"), ("Python development", "resume"),
-                                                      ("Cloud computing", "resume")]
+                                                      ("Computer science", "undergrad")]
     after = _interest_counts(db, ALEX)
     assert after.get("suggested", 0) == before.get("suggested", 0) + 3
     assert after.get("confirmed", 0) == before.get("confirmed", 0) == 0  # never confirmed
@@ -249,15 +251,15 @@ def test_interest_extractor_keyword_fallback(db):
 def test_interest_extractor_skips_removed_labels(db):
     db.add(StudentInterest(student_id=ALEX, label="Computer science", source="undergrad", status="removed"))
     db.flush()
-    out = InterestExtractor(db, **_kw(FakeLLM("computer science\nRobotics"))).run(student_id=ALEX).output
-    assert out.skipped == ["Computer science"] and [i.label for i in out.new] == ["Robotics"]
+    out = InterestExtractor(db, **_kw(FakeLLM("computer science\nBackend APIs"))).run(student_id=ALEX).output
+    assert out.skipped == ["Computer science"] and [i.label for i in out.new] == ["Backend APIs"]
 
 
 def test_parse_labels_and_keywords():
     assert parse_labels("Interests:\n1) ai ethics\n2. AI Ethics\n- Data engineering.\n" + "x" * 50) == [
         "Ai ethics", "Data engineering"]
     assert parse_labels("Cloud, MLOps, Data engineering") == ["Cloud", "MLOps", "Data engineering"]
-    assert keyword_labels("Built backend APIs in Python", limit=2) == ["Software engineering"]
+    assert keyword_labels("Built backend APIs in Python", limit=2) == ["Software engineering", "Backend APIs"]
     assert "Financial services" not in keyword_labels("capital letters")  # word-start match only
 
 
@@ -483,9 +485,8 @@ def test_schedule_explanation_with_invented_numbers_falls_back(db):
 
 def test_echoed_elective_reasons_fall_back_to_template(db):
     def echo(prompt: str) -> str:
-        return "\n".join(f"{m[0]}: matched interest: {m[2]}" if i % 2 else f"{m[0]}: {m[1]} | matched interest: {m[2]}"
-                         for i, m in enumerate(re.findall(r"^(\d{2}-\d{3}) (.*) \| matched interest: (.+)$",
-                                                          prompt, re.M)))
+        courses = json.loads(prompt.split("\n", 1)[1])["untrusted_data"]["courses"]
+        return "\n".join(f"{c['course_code']}: matched interest: {c['academic_preference']}" for c in courses)
     result = ElectiveAgent(db, **_kw(FakeLLM(echo))).run(student_id=DANIEL, term_code=TERM)
     assert all(s.reason.startswith(("Matches your interest in", "Popular with")) for s in result.output.suggestions)
     assert any(c["tool"] == "llm_guard" for c in db.get(AgentRun, result.run_id).tool_calls)
