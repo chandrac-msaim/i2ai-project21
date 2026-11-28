@@ -91,7 +91,8 @@ def test_caseload_for_the_advisor(api):
                                                                            Student.status == "active"))
     assert empty["advisor_name"] == "Morgan Lee" and empty["metrics"]["students"] == len(empty["rows"]) == active
     assert 3 <= active < 17  # her graduated students are not on the caseload
-    assert empty["metrics"]["awaiting_review"] == 0 and empty["metrics"]["with_risk_flags"] == 0
+    # the demo may hold the seven risk-flag sample students (scripts/demo_risk_samples.py): count from that baseline
+    awaiting0, flagged0 = empty["metrics"]["awaiting_review"], empty["metrics"]["with_risk_flags"]
     assert {"S0056", "S0057", "S0126"} <= {r["student_id"] for r in empty["rows"]}
     assert all(r["schedule"] is None for r in empty["rows"] if r["student_id"] in ("S0056", "S0057", "S0126"))
 
@@ -100,7 +101,7 @@ def test_caseload_for_the_advisor(api):
     api.post("priya", f"/messages/{PRIYA_ID}", json={"body": "Can we talk about my electives?"})
     body = api.get("morgan", "/advisor/caseload").json()
     rows = {r["student_id"]: r for r in body["rows"]}
-    assert body["metrics"]["awaiting_review"] == 2 and body["metrics"]["with_risk_flags"] >= 1
+    assert body["metrics"]["awaiting_review"] == awaiting0 + 2 and body["metrics"]["with_risk_flags"] >= flagged0 + 1
     assert body["metrics"]["unread_messages"] == 1
     daniel = rows["S0057"]
     assert daniel["schedule"]["schedule_id"] == daniel_sid and daniel["schedule"]["status"] == "submitted"

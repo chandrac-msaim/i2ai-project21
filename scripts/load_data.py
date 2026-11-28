@@ -6,7 +6,7 @@ client spreadsheet by scripts/import_excel.py). Program rules, core plan, people
 scripts/reference_data.py and a fixed-seed generator, so every run produces the same data.
 
 Usage (from the project folder, with the virtual environment active):
-    python scripts/load_data.py --reset                 # drop + create schema, then load
+    python scripts/load_data.py --reset                 # drop + create schema, load, then embeddings + risk-flag sample students
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import math
 import os
 import random
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from datetime import date, datetime, time, timedelta, timezone
@@ -670,6 +671,20 @@ class Loader:
                          (psycopg.types.json.Jsonb(dict(self.counts)),))
 
 
+def run_demo_extras() -> None:
+    """After a --reset: course / interest embeddings, then the seven risk-flag sample students (the caseload demo).
+
+    The samples are built by the real pipeline (scripts/demo_risk_samples.py), so they need the embeddings and an open
+    registration term (APP_TODAY=2026-11-07). A failing step prints a warning and never undoes the load."""
+    for title, script in (("Embeddings", "embed_courses.py"), ("Risk-flag sample students", "demo_risk_samples.py")):
+        print(f"\n== {title} ==", flush=True)
+        code = subprocess.run([sys.executable, str(ROOT / "scripts" / script)], cwd=ROOT).returncode
+        if code != 0:
+            print(f"WARNING: {title} step failed (exit {code}). Run: python scripts/{script}")
+            if script == "embed_courses.py":
+                return  # the samples cannot be built without embeddings
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--reset", action="store_true", help="drop and recreate schema 'advisor' first")
@@ -699,6 +714,8 @@ def main():
     for table, count in sorted(loader.counts.items()):
         print(f"  {table:<24}{count:>7}")
     print(f"\nDemo logins: password '{DEMO_PASSWORD}', e.g. priya.raman@{EMAIL_DOMAIN}, morgan.lee@{EMAIL_DOMAIN}")
+    if args.reset:
+        run_demo_extras()
 
 
 if __name__ == "__main__":

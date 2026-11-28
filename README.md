@@ -301,8 +301,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1              # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 pip install -r requirements.txt
 pip install -r backend\requirements-backend.txt
-python scripts\load_data.py --reset       # creates the tables and loads the data (about 1 minute)
-python scripts\embed_courses.py           # course embeddings (first run downloads a ~90 MB model)
+python scripts\load_data.py --reset       # tables + data, then embeddings (first run downloads a ~90 MB model) and the 7 risk-flag sample students (a few minutes)
 cd frontend; npm install; cd ..
 ollama pull qwen2.5:3b                   # local LLM (about 2 GB, one time)
 ```
@@ -316,8 +315,7 @@ python3.14 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pip install -r backend/requirements-backend.txt
-python scripts/load_data.py --reset
-python scripts/embed_courses.py
+python scripts/load_data.py --reset      # tables + data, then embeddings and the 7 risk-flag sample students
 (cd frontend && npm install)
 ollama pull qwen2.5:3b                   # local LLM (about 2 GB, one time)
 ```

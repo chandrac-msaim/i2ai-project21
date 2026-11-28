@@ -524,7 +524,8 @@ def test_schedule_changes_are_for_the_owner_only(api):
 
 def test_api_tests_leave_nothing_behind(db):
     """Runs after the tests above on a separate connection: every route commit was rolled back."""
-    assert db.scalar(select(func.count()).select_from(Schedule)) == 0
+    samples = ["S0060", "S0065", "S0075", "S0080", "S0085", "S0090", "S0095"]  # demo_risk_samples.py may have added these
+    assert db.scalar(select(func.count()).select_from(Schedule).where(Schedule.student_id.notin_(samples))) == 0
     assert db.scalar(select(func.count()).select_from(StudentDocument).where(
         StudentDocument.student_id == "S0126")) == 2  # only the two seeded ones
     assert db.scalar(select(func.count()).select_from(StudentInterest).where(
