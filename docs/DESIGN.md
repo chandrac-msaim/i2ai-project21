@@ -378,6 +378,19 @@ The final popularity view is `course_popularity` in `db/schema.sql` (section 10.
 
 ---
 
+## 7b. Changes after the 11 Nov meeting (M10)
+
+The client confirmed the student-to-advisor workflow as the main deliverable and asked for four changes. All four are built (28 Nov).
+
+| Feedback | Change |
+|---|---|
+| Explanations easier to read | `ai_explanation` is now one opening sentence plus short `- ` bullets with **full course names**: units line, core courses, one bullet per elective tied to the confirmed interest it matches (`elective_agent.interest_link`, no scores or course codes), why the draft is under the limit, rule-check line. The bullets are built from facts in code; the run's one LLM call writes only the opening sentence (checked for length and invented numbers, template fallback `default_intro`). The UI renders the bullets as a list (`ExplanationText`). |
+| Advisor dashboard more compact | The caseload shows 10 students per page with Previous / page numbers / Next (`PAGE_SIZE` and `Pager` in `AdvisorCaseload.tsx`, back to page 1 when the filter or search changes); metrics, filters and footer stay visible. |
+| Capacity visible | Items, course sections and search hits carry `capacity` and `enrolled`; the UI shows "28 / 30 enrolled · 2 seats left" and "Full" (`enrollmentLabel`). The values are the runtime `sections` columns. Demo data: Spring 2027 has 11 full, 6 nearly full and 236 open sections (`load_data.py`, fixed seed); `demo_reset.py --fill-section` still fills one more live. |
+| Broader personalization | `student_interests.category` (technical / soft skill / industry and domain; chosen from the label by `interest_category`, or by the student); a **career goal** field (`PUT /students/me/career-goal`, stored as a confirmed `career` interest, one at a time, shown to the advisor on the review page); **schedule summary** measures (`ScheduleView.summary`: days on campus, class days, weekly class hours, in-person / hybrid / remote counts), computed from section meetings with no AI. |
+
+Schema change: `student_interests.category` (edit in `db/schema.sql`, data reloaded with `load_data.py --reset`). Tests: backend 391 passed, frontend 32 passed.
+
 ## 8. Next steps
 
 ### Step 2 — Database design ✅ done 7 Nov
@@ -705,7 +718,7 @@ This is only a connection test. The real project setup is the one in `README.md`
 | | `enrollments` | Completed / in-progress courses (completed must have a grade; in-progress must not) |
 | | `course_waivers` | Core courses waived by exemption exam (95-796, 95-888); the waived units move to electives. **Transfer credit is out of scope.** |
 | | `student_documents` | Resume / undergrad transcript text |
-| | `student_interests` | Interests with source, status (suggested → confirmed) and embedding |
+| | `student_interests` | Interests with source, status (suggested → confirmed), `category` (technical / soft_skill / domain / career) and embedding. The career goal is one confirmed row with category `career`, so the elective matching uses it like any confirmed interest |
 | **E. Schedules** | `schedules` | One per student, term and version. Only one open (draft or submitted) per term; decision fields must be set when approved or rejected |
 | | `schedule_items` | Course and section in the schedule: locked core, added by AI or student, conditional, needs approval, score, reason |
 | | `schedule_changes` | What the student (or AI or advisor) changed |

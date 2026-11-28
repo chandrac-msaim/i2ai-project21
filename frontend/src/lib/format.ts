@@ -11,6 +11,13 @@ export const pct = (part: number, whole: number) => (whole > 0 ? Math.round((par
 /** "1 seat left" / "3 seats left". */
 export const seatsLabel = (n: number): string => `${n} ${n === 1 ? 'seat' : 'seats'} left`
 
+/** "28 / 30 enrolled · 2 seats left", or "30 / 30 enrolled · Full". Falls back to seats only when capacity is unknown. */
+export function enrollmentLabel(x: { seats_left: number | null; capacity?: number | null; enrolled?: number | null }): string | null {
+  if (x.seats_left == null) return null
+  const seats = x.seats_left === 0 ? 'Full' : seatsLabel(x.seats_left)
+  return x.capacity != null && x.enrolled != null ? `${x.enrolled} / ${x.capacity} enrolled · ${seats}` : seats
+}
+
 /** Delivery mode from the data ("in_person" -> "in person"). */
 export const modalityLabel = (m: string | null | undefined): string | null => (m ? m.replace(/_/g, ' ') : null)
 

@@ -17,8 +17,8 @@ import { useAuth } from '../auth'
 import StudentMessages from '../components/StudentMessages'
 import ScheduleNotice from '../components/ScheduleNotice'
 import { PageShell, StudentTopBar } from '../components/TopBar'
-import { Badge, Button, Card, CardTitle, EmptyState, ErrorState, InfoBanner, MatchBar, PageSkeleton, RequiredPill, UnitMeter } from '../components/ui'
-import { fmtDate, loadSummary, modalityLabel, seatsLabel, unitsLabel } from '../lib/format'
+import { Badge, Button, Card, CardTitle, EmptyState, ErrorState, ExplanationText, InfoBanner, WeekSummaryLine, MatchBar, PageSkeleton, RequiredPill, UnitMeter } from '../components/ui'
+import { fmtDate, loadSummary, enrollmentLabel, modalityLabel, unitsLabel } from '../lib/format'
 
 const enc = encodeURIComponent
 const strip = (s: string) => s.replace(/^[A-Z_]+( [\w-]+)?: /, '') // "UNIT_LIMIT: text" -> "text"
@@ -390,10 +390,12 @@ function DraftCard(props: {
         electives.map((i) => <DraftRow key={i.course_code} s={s} i={i} term={props.term} busy={busy} act={act} />)
       )}
 
+      <WeekSummaryLine summary={s.summary} />
+
       {explain && (
         <div className="mt-6 space-y-3 rounded-card border border-border p-5 text-[15px]">
           <p className="font-semibold">How this schedule was built</p>
-          <p className="whitespace-pre-line">{s.ai_explanation || 'No explanation was saved for this schedule.'}</p>
+          <ExplanationText text={s.ai_explanation} />
           <p className="font-semibold">Units this term</p>
           <p>{load.current}</p>
           {load.aiDraft && <p className="text-muted">When the AI built the draft: {load.aiDraft}</p>}
@@ -509,7 +511,7 @@ function DraftRow({ s, i, term, busy, act }: { s: ScheduleView; i: ScheduleItem;
   const byStudent = i.added_by === 'student' && i.item_type === 'elective'
   const editable = s.can_edit && !i.is_locked
   const edit = (body: Record<string, unknown>, fallback: string) => act(() => api.post<ScheduleView>(`/schedules/${s.schedule_id}/items`, body), fallback)
-  const meta = [i.days_times, modalityLabel(i.modality), i.seats_left != null ? seatsLabel(i.seats_left) : null, i.match_score != null ? `${i.match_score.toFixed(2)} match` : null]
+  const meta = [i.days_times, modalityLabel(i.modality), enrollmentLabel(i), i.match_score != null ? `${i.match_score.toFixed(2)} match` : null]
     .filter(Boolean)
     .join(' · ')
 
@@ -779,7 +781,7 @@ function SearchCard({ s, term, inDraft, busy, add }: { s: ScheduleView; term: st
                   <span className="font-mono text-[14px] font-medium">{h.course_code}</span> {h.title}
                 </p>
                 <p className={`text-[13px] ${blocked ? 'text-danger-text' : 'text-muted'}`}>
-                  {reason || [h.units != null ? unitsLabel(num(h.units)) : null, h.seats_left != null ? seatsLabel(h.seats_left) : null].filter(Boolean).join(' · ')}
+                  {reason || [h.units != null ? unitsLabel(num(h.units)) : null, enrollmentLabel(h)].filter(Boolean).join(' · ')}
                 </p>
               </div>
               {inDraft.has(h.course_code) ? (

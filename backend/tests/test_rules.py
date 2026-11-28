@@ -4,6 +4,7 @@ from datetime import date, time
 from decimal import Decimal
 
 import pytest
+from sqlalchemy import text
 
 from app.rules.engine import (
     CODES,
@@ -221,6 +222,9 @@ def test_offered_open_section_with_seats(db):
 
 
 def test_full_section_fails_offered(db):
+    # the seed fills a few sections at random; this test makes its own section full (rolled back with the test)
+    db.execute(text("UPDATE sections SET enrolled = capacity WHERE section_id = '95-759-S27-A3'"))
+    db.flush()
     r = one(run(db, PRIYA, "S27", ("95-759", "95-759-S27-A3")), "OFFERED", "95-759")
     assert r.blocking and "full" in r.detail
 

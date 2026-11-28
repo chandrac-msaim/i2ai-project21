@@ -203,3 +203,53 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
 export function EmptyState({ children }: { children: ReactNode }) {
   return <p className="rounded-control border border-dashed border-border px-4 py-3 text-muted">{children}</p>
 }
+
+// ---------- explanation text ----------
+/** The AI explanation: lines starting with "- " become a bullet list, other lines stay as plain paragraphs. */
+export function ExplanationText({ text }: { text: string | null | undefined }) {
+  if (!text) return <p>No explanation was saved for this schedule.</p>
+  const lines = text.split('\n').map((l) => l.trim()).filter(Boolean)
+  const intro = lines.filter((l) => !l.startsWith('- '))
+  const bullets = lines.filter((l) => l.startsWith('- ')).map((l) => l.slice(2))
+  return (
+    <div className="space-y-2">
+      {intro.map((l, i) => <p key={i}>{l}</p>)}
+      {bullets.length > 0 && (
+        <ul className="list-disc space-y-1 pl-5">
+          {bullets.map((b, i) => <li key={i}>{b}</li>)}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+// ---------- week summary ----------
+export interface WeekSummary {
+  class_days: string[]
+  campus_days: string[]
+  weekly_hours: number
+  in_person_courses: number
+  hybrid_courses: number
+  remote_courses: number
+  courses_without_times: number
+}
+
+/** Days on campus, class days and weekly class hours of a schedule (computed from the sections, no AI). */
+export function WeekSummaryLine({ summary }: { summary: WeekSummary | null | undefined }) {
+  if (!summary) return null
+  const n = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`
+  const campus = summary.campus_days.length
+  return (
+    <div className="mt-4 rounded-card bg-page p-4 text-[15px]" data-testid="week-summary">
+      <p>
+        <strong>Your week:</strong>{' '}
+        {campus === 0 ? 'no days on campus' : `${n(campus, 'day', 'days')} on campus (${summary.campus_days.join(', ')})`}
+        {summary.class_days.length > 0 && ` · classes on ${summary.class_days.join(', ')}`} · {summary.weekly_hours} hours of class per week
+      </p>
+      <p className="mt-1 text-[14px] text-muted">
+        {n(summary.in_person_courses, 'course', 'courses')} in person, {summary.hybrid_courses} hybrid, {summary.remote_courses} remote
+        {summary.courses_without_times > 0 && `; ${n(summary.courses_without_times, 'course has', 'courses have')} no times yet and ${summary.courses_without_times === 1 ? 'is' : 'are'} not counted`}
+      </p>
+    </div>
+  )
+}

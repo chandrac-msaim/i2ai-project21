@@ -63,6 +63,8 @@ class ItemView(BaseModel):
     modality: str | None
     location: str | None
     seats_left: int | None
+    capacity: int | None = None  # section capacity and enrolled count, shown as "28 / 30 enrolled"
+    enrolled: int | None = None
     is_conditional: bool
     needs_approval: bool
     match_score: float | None
@@ -87,6 +89,40 @@ class FlagView(BaseModel):
     rule_text: str | None
     suggested_action: str | None
     status: str
+
+
+DAY_NAMES = {"M": "Mon", "T": "Tue", "W": "Wed", "R": "Thu", "F": "Fri", "S": "Sat", "U": "Sun"}
+
+
+class ScheduleSummary(BaseModel):
+    """Plain measures of the week, computed from the section meetings (no AI). Weekly hours = meeting time of all
+    courses in a normal week; a course in a mini session meets for part of the term only."""
+    class_days: list[str]  # days with any class, e.g. ["Mon", "Wed"]
+    campus_days: list[str]  # days with an in-person or hybrid class
+    weekly_hours: float
+    in_person_courses: int
+    hybrid_courses: int
+    remote_courses: int
+    courses_without_times: int  # time to be announced: not in the day or hour counts
+
+
+def summarize_sections(sections: list) -> ScheduleSummary:
+    """Days on campus, class days and weekly hours for a list of SectionOut."""
+    days: set[str] = set()
+    campus: set[str] = set()
+    minutes = 0
+    for s in sections:
+        for m in s.meetings:
+            days.add(m.day)
+            if s.modality in ("in_person", "hybrid"):
+                campus.add(m.day)
+            minutes += (m.end.hour * 60 + m.end.minute) - (m.start.hour * 60 + m.start.minute)
+    order = list(DAY_NAMES)
+    count = lambda kind: sum(1 for s in sections if s.modality == kind)  # noqa: E731
+    return ScheduleSummary(
+        class_days=[DAY_NAMES[d] for d in order if d in days], campus_days=[DAY_NAMES[d] for d in order if d in campus],
+        weekly_hours=round(minutes / 60, 1), in_person_courses=count("in_person"), hybrid_courses=count("hybrid"),
+        remote_courses=count("remote"), courses_without_times=sum(1 for s in sections if s.is_time_tba or not s.meetings))
 
 
 class ScheduleView(BaseModel):
@@ -123,6 +159,7 @@ class ScheduleView(BaseModel):
     can_discard: bool
     can_withdraw: bool
     can_resubmit: bool
+    summary: ScheduleSummary | None = None  # days on campus, class days, weekly hours
 
 
 class HistoryItem(BaseModel):
@@ -198,6 +235,7 @@ def schedule_view(db: Session, schedule: Schedule, today: date, max_units: int |
             section_code=sec.section_code if sec else None, session_code=sec.session_code if sec else None,
             days_times=days_times(sec) if sec else None, modality=sec.modality if sec else None,
             location=sec.location if sec else None, seats_left=sec.seats_left if sec else None,
+            capacity=sec.capacity if sec else None, enrolled=sec.enrolled if sec else None,
             is_conditional=item.is_conditional, needs_approval=item.needs_approval,
             match_score=float(item.match_score) if item.match_score is not None else None, reason=item.reason,
             in_ai_draft=(item.course_code in baseline) if baseline else None,
@@ -231,7 +269,8 @@ def schedule_view(db: Session, schedule: Schedule, today: date, max_units: int |
         can_submit=draft and bool(items) and valid,
         can_reset=draft and bool(schedule.ai_baseline) and schedule.edited_by_student, can_discard=draft,
         can_withdraw=schedule.status == "submitted" and schedule.decided_at is None,
-        can_resubmit=schedule.status == "rejected")
+        can_resubmit=schedule.status == "rejected",
+        summary=summarize_sections([sections[i.section_id] for i, _ in rows if i.section_id in sections]))
 
 
 def _max_units(db: Session, student_id: str) -> int:

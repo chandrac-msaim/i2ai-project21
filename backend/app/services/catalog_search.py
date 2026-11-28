@@ -35,6 +35,8 @@ class CourseHit(BaseModel):
     type_code: str | None
     offered_sections: int
     seats_left: int | None  # None = at least one section has no capacity limit
+    capacity: int | None = None  # totals over the open sections (None = a section has no limit)
+    enrolled: int | None = None
     similarity: float
     check: RuleVerdict | None  # None unless a student is searching
 
@@ -54,6 +56,7 @@ class SectionView(BaseModel):
     location: str | None
     status: str
     capacity: int | None
+    enrolled: int = 0
     seats_left: int | None
     instructors: list[str]
 
@@ -112,6 +115,8 @@ def search_courses(db: Session, q: str, term_code: str, student_id: str | None, 
             offered_sections=len(open_sections),
             seats_left=None if any(s.seats_left is None for s in open_sections)
             else sum(s.seats_left or 0 for s in open_sections),
+            capacity=None if any(s.capacity is None for s in open_sections) else sum(s.capacity or 0 for s in open_sections),
+            enrolled=sum(s.enrolled for s in open_sections),
             similarity=round(float(r.sim), 3), check=verdicts.get(r.course_code)))
     return SearchResult(q=q, term_code=term_code, results=hits)
 
@@ -143,7 +148,7 @@ def course_detail(db: Session, code: str, term_code: str | None) -> CourseDetail
             names.setdefault(section_id, []).append(name)
         sections = [SectionView(section_id=s.section_id, section_code=s.section_code, session_code=s.session_code,
                                 days_times=days_times(s), modality=s.modality, location=s.location, status=s.status,
-                                capacity=s.capacity, seats_left=s.seats_left,
+                                capacity=s.capacity, enrolled=s.enrolled, seats_left=s.seats_left,
                                 instructors=names.get(s.section_id, [])) for s in found]
     prereq = get_course_prerequisites(db, code)
     return CourseDetail(

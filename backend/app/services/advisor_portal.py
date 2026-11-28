@@ -26,6 +26,7 @@ from app.models import (
     ScheduleItem,
     Program,
     Student,
+    StudentInterest,
     StudentProgress,
     Track,
     User,
@@ -34,6 +35,7 @@ from app.rules.engine import CandidateSchedule, ScheduleItemIn
 from app.rules.repository import validate_schedule
 from app.services import schedule_views as sv
 from app.services.decision_email import email_subject, render_html
+from app.services.text_person import to_third_person
 from app.services.program_info import (
     ProgramInfo,
     UniversityInfo,
@@ -172,6 +174,7 @@ class StudentBrief(BaseModel):
     advisor_name: str | None
     university_name: str  # header of the review page
     program: ProgramInfo
+    career_goal: str | None = None  # confirmed interest with category 'career'
 
 
 class ChangeView(BaseModel):
@@ -224,6 +227,8 @@ def advisor_schedule(db: Session, actor: Actor, user_id: uuid.UUID, schedule_id:
     schedule = _schedule(db, schedule_id)
     assert_access(db, actor, schedule.student_id)
     view = sv.schedule_view(db, schedule, today)
+    explanation = to_third_person(schedule.ai_explanation)  # the advisor reads "the student's", not "your"
+    view = view.model_copy(update={"ai_explanation": explanation})
     titles = dict(db.execute(select(Course.course_code, Course.title)).all())
     changes = [ChangeView(action=c.action, course_code=c.course_code, course_title=titles.get(c.course_code),
                           replaced_course_code=c.replaced_course_code,
@@ -236,7 +241,7 @@ def advisor_schedule(db: Session, actor: Actor, user_id: uuid.UUID, schedule_id:
                for b in (schedule.ai_baseline or []) if b["course_code"] not in now]
     return AdvisorScheduleView(
         student=_student_brief(db, schedule.student_id), schedule=view, recorded_checks=_recorded(db, schedule_id),
-        changes=changes, ai_explanation=schedule.ai_explanation, load_rationale=schedule.load_rationale,
+        changes=changes, ai_explanation=explanation, load_rationale=schedule.load_rationale,
         ai_run=_ai_run(db, schedule), removed_from_ai_draft=removed,
         messages=thread(db, user_id, actor, schedule.student_id, mark_read=True).messages,
         versions=sv.history(db, schedule.student_id, schedule.term_code))
@@ -255,7 +260,10 @@ def _student_brief(db: Session, student_id: str) -> StudentBrief:
                         units_completed=p.units_completed if p else Decimal(0),
                         units_in_progress=p.units_in_progress if p else Decimal(0),
                         advisor_name=f"{advisor.first_name} {advisor.last_name}" if advisor else None,
-                        university_name=program.university.name, program=program)
+                        university_name=program.university.name, program=program,
+                        career_goal=db.scalar(select(StudentInterest.label).where(
+                            StudentInterest.student_id == student_id, StudentInterest.category == "career",
+                            StudentInterest.status == "confirmed")))
 
 
 def _recorded(db: Session, schedule_id: uuid.UUID) -> RecordedChecks | None:

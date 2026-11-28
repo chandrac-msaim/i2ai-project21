@@ -3,6 +3,7 @@
 Agents run with commit=False and a FakeLLM; the db fixture rolls everything back afterwards.
 """
 import re
+import re
 import json
 from datetime import date
 
@@ -477,7 +478,12 @@ def test_schedule_explanation_with_invented_numbers_falls_back(db):
     llm = FakeLLM(lambda prompt: "Fake reason." if "one line" in prompt else "Core courses total 36 units.")
     built = _build(db, PRIYA, llm)
     d = built.schedule.output
-    assert d.ai_explanation.startswith("The draft for Spring 2027 has 48 units")  # the template
+    assert d.ai_explanation.startswith("This draft for Spring 2027 is your required core courses")  # template opening
+    assert "36" not in d.ai_explanation.splitlines()[0]
+    lines = d.ai_explanation.splitlines()[1:]
+    assert lines and all(x.startswith("- ") for x in lines)  # short bullets
+    assert any(" is suggested because " in x and x.endswith(".") for x in lines)  # a full sentence per elective
+    assert not re.search(r"\d{2}-\d{3}|similarity|popularity \d", d.ai_explanation)  # full names, no codes or scores
     assert db.get(Schedule, d.schedule_id).ai_explanation == d.ai_explanation
     guard = [c for c in db.get(AgentRun, built.schedule.run_id).tool_calls if c["tool"] == "llm_guard"]
     assert guard and "36" in guard[0]["reason"]
@@ -524,3 +530,21 @@ def test_interest_extractor_with_real_ollama(db):
     assert out.method == "llm" and 1 <= len(out.found) <= 5
     assert all(len(label) <= 40 for label in out.found)
     assert _interest_counts(db, ALEX).get("confirmed", 0) == 0
+
+
+def test_intro_sentence_with_a_course_code_is_replaced():
+    from app.agents.schedule_agent import clean_intro
+    fallback = "This draft is your required core courses plus electives."
+    assert clean_intro("Includes 95-864 and 94-815 for the term.", fallback) == fallback
+    assert clean_intro("Core courses first, then electives that match your interests.", fallback).startswith("Core courses")
+
+
+def test_elective_sentences_explain_why_without_ids_or_scores():
+    from types import SimpleNamespace as NS
+    from app.agents.elective_agent import elective_sentence
+    s = NS(title="Applied NLP", group_code="interest_match", matched_interest="AI governance", flags=["few_seats"])
+    text = elective_sentence(s, "AIM12")
+    assert text.startswith("Applied NLP is suggested because it matches your interest in AI governance")
+    assert "without a time clash" in text and "register early" in text
+    pop = elective_sentence(NS(title="Cloud Basics", group_code="popular", matched_interest=None, flags=[]), "AIM12")
+    assert "popular with AIM12 students" in pop and not re.search(r"similarity|popularity|\d{2}-\d{3}", pop)

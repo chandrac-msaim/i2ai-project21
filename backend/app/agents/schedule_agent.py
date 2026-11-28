@@ -15,6 +15,7 @@ Load (D17): one draft, always filled toward 54 units. No lighter load for a low 
 One LLM call writes ai_explanation (fallback: template). Saves schedules + schedule_items through the
 schedule lifecycle service; an open draft is replaced only with replace=True (the student confirmed).
 """
+import re
 import uuid
 from decimal import Decimal
 
@@ -27,6 +28,7 @@ from app.rules.engine import CandidateSchedule, CheckResult, ScheduleItemIn
 from app.services.terms import TermNotPlannable, plannable_status
 from app.tools.catalog import SectionOut
 from app.services.schedule_lifecycle import DraftExists, ScheduleItemDraft
+from app.agents.elective_agent import elective_sentence, interest_link
 from app.tools.records import SuggestionOut
 from app.tools.student import ProgramRequirements, StudentHistory
 
@@ -217,9 +219,10 @@ class ScheduleAgent(Agent[ScheduleDraftOut]):
 
     def save(self, ctx: RunContext, facts: _ScheduleFacts, decision: ScheduleDraftOut) -> None:
         # The run's one LLM call happens here so the explanation is stored with the schedule.
-        prompt, fallback = explanation_prompt(decision, facts), template_explanation(decision, facts)
-        text = self.ask_llm(prompt, fallback=fallback, max_tokens=200)
-        decision.ai_explanation = self.guard_llm_text(text, prompt, fallback)  # no invented numbers
+        prompt, intro_fallback = explanation_prompt(decision, facts), default_intro(decision, facts)
+        text = self.ask_llm(prompt, fallback=intro_fallback, max_tokens=80)
+        intro = clean_intro(self.guard_llm_text(text, prompt, intro_fallback), intro_fallback)  # no invented numbers
+        decision.ai_explanation = template_explanation(decision, facts, intro)
         saved = self.call_tool("save_schedule", ctx.student_id, decision.term_code, ctx.run_id, [
             ScheduleItemDraft(course_code=i.course_code, section_id=i.section_id, units=i.units,
                               item_type=i.item_type, is_locked=i.is_locked, is_conditional=i.is_conditional,
@@ -235,35 +238,55 @@ class ScheduleAgent(Agent[ScheduleDraftOut]):
 
 # ---------- explanation text ----------
 
-def template_explanation(d: ScheduleDraftOut, facts: _ScheduleFacts) -> str:
+def template_explanation(d: ScheduleDraftOut, facts: _ScheduleFacts, intro: str | None = None) -> str:
+    """Readable explanation: one opening sentence, then short bullets with full course names.
+
+    The bullets are built from facts (never by the LLM); only the opening sentence may come from the LLM."""
+    term = d.term_label or d.term_code
     core = [i for i in d.items if i.item_type == "core"]
     electives = [i for i in d.items if i.item_type == "elective"]
-    parts = [f"The draft for {d.term_label or d.term_code} has {_n(d.total_units)} units (limit {d.max_units})."]
+    by_code = {s.course_code: s for s in facts.suggestions}
+    track = facts.program.track_code
+    lines = [intro or default_intro(d, facts)]
+    lines.append(f"- {_n(d.total_units)} units for {term}: {_n(d.core_units)} core + {_n(d.elective_units)} elective "
+                 f"(limit {d.max_units}).")
     if core:
-        parts.append(f"{len(core)} core courses offered in {d.term_label or d.term_code} are locked, earliest recommended term "
-                     f"first, with prerequisites checked: {', '.join(i.course_code for i in core)}.")
-    if electives:
-        basis = facts.suggestions[0].basis if facts.suggestions else "interests"
-        how = "the student's confirmed interests" if basis == "interests" else "popularity with past students"
-        parts.append(f"Electives were added by match score ({how}): "
-                     f"{', '.join(f'{i.course_code} {i.title}' for i in electives)}.")
-    parts.append(d.load_rationale)
-    flags = [i.course_code for i in d.items if i.is_conditional or i.needs_approval]
-    parts.append("The rule engine found no blocking problems" + (
-        f"; flagged for the advisor: {', '.join(flags)}." if flags else "."))
-    return " ".join(parts)
+        lines.append("- Core courses (required by your program, locked): " + "; ".join(i.title for i in core) + ".")
+    for i in electives:
+        s = by_code.get(i.course_code)
+        lines.append("- " + (elective_sentence(s, track) if s else f"{i.title} is an elective added by you."))
+    notes = d.load_rationale.partition("electives.")[2].strip()  # why the draft is under the limit, if it is
+    if notes:
+        lines.append(f"- {notes}")
+    flags = [i.title for i in d.items if i.is_conditional or i.needs_approval]
+    lines.append("- All rule checks passed" + (f"; the advisor will look at: {'; '.join(flags)}." if flags else "."))
+    return "\n".join(lines)
+
+
+def default_intro(d: ScheduleDraftOut, facts: _ScheduleFacts) -> str:
+    basis = facts.suggestions[0].basis if facts.suggestions else "interests"
+    how = "your confirmed interests" if basis == "interests" else "what is popular with past students"
+    return f"This draft for {d.term_label or d.term_code} is your required core courses plus electives chosen from {how}."
 
 
 def explanation_prompt(d: ScheduleDraftOut, facts: _ScheduleFacts) -> str:
-    lines = [f"- {i.course_code} {i.title}, {_n(i.units)} units, {i.item_type}"
-             + (" (locked)" if i.is_locked else "") + (f": {i.reason}" if i.item_type == "elective" else "")
+    by_code = {s.course_code: s for s in facts.suggestions}
+    lines = [f"- {i.title}, {_n(i.units)} units, {i.item_type}"
+             + (f": {interest_link(by_code[i.course_code], facts.program.track_code)}" if i.course_code in by_code
+                and i.item_type == "elective" else "")
              for i in d.items]
-    skipped = "; ".join(f"{c}: {why}" for c, why in list(d.skipped.items())[:5]) or "none"
-    return (f"Explain in at most 4 short sentences how this draft schedule for {d.term_label or d.term_code} was built. "
+    return (f"Write ONE plain sentence of at most 25 words saying how this draft schedule for "
+            f"{d.term_label or d.term_code} was chosen. No lists, no course codes. "
             f"Use only these facts and do not invent any.\nCourses:\n" + "\n".join(lines) +
-            f"\nTotal: {_n(d.total_units)} units ({_n(d.core_units)} core + {_n(d.elective_units)} elective), "
-            f"limit {d.max_units}.\nLoad: {d.load_rationale}\n"
-            f"Not included: {skipped}\nAll rule checks passed.")
+            f"\nTotal:{_n(d.total_units)} units ({_n(d.core_units)} core + {_n(d.elective_units)} elective), "
+            f"limit {d.max_units}.")
+
+
+def clean_intro(text: str, fallback: str) -> str:
+    """The LLM's opening sentence, or the fallback if it is empty, a list, or too long."""
+    one = " ".join((text or "").split())
+    has_code = re.search(r"(?<!\d)\d{2}-\d{3}(?!\d)", one)  # the explanation names courses by title, never by course id
+    return one if 10 <= len(one) <= 220 and not has_code and not one.startswith(("-", "*", "•")) else fallback
 
 
 def _fill_limit(rule: dict, program: ProgramRequirements) -> Decimal:
@@ -289,8 +312,8 @@ def _load_rationale(facts: _ScheduleFacts, target: Decimal, core_units: Decimal,
                  f"prerequisites are respected.")
     if total < target:
         if elective_cap < target - core_units:
-            text += (f" No more required this term: all core due this term is included, and the student needs only "
-                     f"{_n(a.elective_units_left)} more elective units.")
+            text += (f" No more required this term: all core due this term is included, and only "
+                     f"{_n(a.elective_units_left)} more elective units are needed.")
         else:
             text += f" No further eligible elective fits without a time clash or the {_n(target)}-unit limit."
     return text

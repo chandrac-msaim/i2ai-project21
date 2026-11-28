@@ -22,6 +22,8 @@ const STATUS: Record<string, { label: string; tone: BadgeTone }> = {
   draft: { label: 'Draft', tone: 'neutral' },
 }
 
+export const PAGE_SIZE = 10 // students per page: the list never grows taller than this
+
 type Filter = 'all' | 'flagged' | 'review' | 'unread'
 const FILTERS: { key: Filter; label: string }[] = [
   { key: 'all', label: 'All' },
@@ -40,6 +42,7 @@ export default function AdvisorCaseload() {
   const { data, error, loading, reload } = useGet<Caseload>('/advisor/caseload')
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState('')
+  const [page, setPage] = useState(1) // 1-based; back to 1 whenever the filter, program or search changes
   const [program, setProgram] = useState('') // '' = all programs; the filter shows only for an advisor with 2+ programs
   const raw = params.get('filter')
   const filter: Filter = FILTERS.some((f) => f.key === raw) ? (raw as Filter) : 'all'
@@ -50,6 +53,10 @@ export default function AdvisorCaseload() {
       (r) => matches(r, filter) && (!program || r.program_title === program) && (!q || `${r.first_name} ${r.last_name}`.toLowerCase().includes(q) || r.student_id.toLowerCase().includes(q)),
     )
   }, [data, filter, query, program])
+
+  const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE))
+  const current = Math.min(page, pageCount)
+  const visible = rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
 
   const m = data?.metrics
   return (
@@ -81,7 +88,7 @@ export default function AdvisorCaseload() {
                     key={f.key}
                     role="tab"
                     aria-selected={filter === f.key}
-                    onClick={() => setParams(f.key === 'all' ? {} : { filter: f.key })}
+                    onClick={() => { setPage(1); setParams(f.key === 'all' ? {} : { filter: f.key }) }}
                     className={`h-11 rounded-full border px-5 text-[15px] font-medium ${
                       filter === f.key ? 'border-primary bg-primary text-white' : 'border-border bg-card hover:bg-page'
                     }`}
@@ -93,7 +100,7 @@ export default function AdvisorCaseload() {
               {data.programs.length > 1 && (
                 <label className="flex items-center gap-3 text-muted">
                   Program
-                  <select value={program} onChange={(e) => setProgram(e.target.value)} className="h-11 rounded-control border border-border bg-card px-3 text-ink">
+                  <select value={program} onChange={(e) => { setPage(1); setProgram(e.target.value) }} className="h-11 rounded-control border border-border bg-card px-3 text-ink">
                     <option value="">All programs</option>
                     {data.programs.map((pr) => <option key={pr.program_code} value={pr.title}>{pr.title}</option>)}
                   </select>
@@ -103,7 +110,7 @@ export default function AdvisorCaseload() {
                 Search
                 <input
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => { setPage(1); setQuery(e.target.value) }}
                   placeholder="Name or student ID"
                   className="h-11 w-64 rounded-control border border-border px-3 text-ink"
                 />
@@ -120,16 +127,21 @@ export default function AdvisorCaseload() {
                   </tr>
                 </thead>
                 <tbody>
-                  {rows.map((r) => (
+                  {visible.map((r) => (
                     <Row key={r.student_id} r={r} showProgram={data.programs.length > 1} />
                   ))}
                 </tbody>
               </table>
             </div>
             {rows.length === 0 && <div className="p-6"><EmptyState>No students match this filter.</EmptyState></div>}
-            <p className="border-t border-border px-6 py-4 text-[14px] text-muted">
-              Showing {rows.length} of {data.rows.length} students
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4 text-[14px] text-muted">
+              <p>
+                {rows.length === 0
+                  ? `Showing 0 of ${data.rows.length} students`
+                  : `Showing ${(current - 1) * PAGE_SIZE + 1}-${(current - 1) * PAGE_SIZE + visible.length} of ${rows.length} students${rows.length !== data.rows.length ? ` (${data.rows.length} in your caseload)` : ''}`}
+              </p>
+              {pageCount > 1 && <Pager current={current} count={pageCount} onChange={setPage} />}
+            </div>
           </Card>
 
           <div className="mt-6 flex flex-wrap justify-between gap-4 text-[14px] text-muted">
@@ -162,18 +174,18 @@ function Row({ r, showProgram }: { r: CaseloadRow; showProgram: boolean }) {
   const highlight = s?.status === 'submitted' && r.open_flags > 0
   return (
     <tr className={`border-b border-border last:border-b-0 ${highlight ? 'bg-changed-bg' : ''}`}>
-      <td className="px-6 py-4" title={`${r.university_name} · ${r.program_title}`}>
+      <td className="px-6 py-2.5" title={`${r.university_name} · ${r.program_title}`}>
         <p className="font-semibold">{r.first_name} {r.last_name}</p>
         <p className="font-mono text-[13px] text-muted">{r.student_id}</p>
         {showProgram && <p className="text-[12px] text-muted">{r.university_name} · {r.program_title}</p>}
       </td>
-      <td className="px-6 py-4">
+      <td className="px-6 py-2.5">
         <p>{s ? s.term_label : '-'}</p>
         <p className="text-[13px] text-muted">{r.track_code}</p>
       </td>
-      <td className="px-6 py-4">{num(r.units_completed)} / {r.total_units}</td>
+      <td className="px-6 py-2.5">{num(r.units_completed)} / {r.total_units}</td>
       <td className={`px-6 py-4 font-semibold ${r.below_min_qpa ? 'text-danger-text' : ''}`}>{r.qpa == null ? '-' : num(r.qpa).toFixed(2)}</td>
-      <td className="px-6 py-4">
+      <td className="px-6 py-2.5">
         {r.flag_codes.length === 0 ? (
           <Badge tone="success">None</Badge>
         ) : (
@@ -185,9 +197,9 @@ function Row({ r, showProgram }: { r: CaseloadRow; showProgram: boolean }) {
           </div>
         )}
       </td>
-      <td className="px-6 py-4"><Badge tone={status.tone}>{status.label}</Badge></td>
-      <td className="px-6 py-4">{r.unread_messages > 0 ? <Badge tone="primary">{r.unread_messages} new</Badge> : <span className="text-muted">None</span>}</td>
-      <td className="px-6 py-4 text-right">
+      <td className="px-6 py-2.5"><Badge tone={status.tone}>{status.label}</Badge></td>
+      <td className="px-6 py-2.5">{r.unread_messages > 0 ? <Badge tone="primary">{r.unread_messages} new</Badge> : <span className="text-muted">None</span>}</td>
+      <td className="px-6 py-2.5 text-right">
         {s ? (
           <Link to={`/advisor/schedules/${s.schedule_id}`}>
             <Button variant={s.status === 'submitted' ? 'primary' : 'outline'} className="h-11 px-6">
@@ -199,5 +211,31 @@ function Row({ r, showProgram }: { r: CaseloadRow; showProgram: boolean }) {
         )}
       </td>
     </tr>
+  )
+}
+
+/** Previous / page numbers / Next. Page numbers are 1-based; the current page is marked with aria-current. */
+export function Pager({ current, count, onChange }: { current: number; count: number; onChange: (page: number) => void }) {
+  const btn = 'h-9 min-w-9 rounded-control border px-3 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50'
+  return (
+    <nav aria-label="Caseload pages" className="flex items-center gap-2">
+      <button className={`${btn} border-border bg-card text-ink hover:bg-page`} disabled={current <= 1} onClick={() => onChange(current - 1)}>
+        Previous
+      </button>
+      {Array.from({ length: count }, (_, i) => i + 1).map((n) => (
+        <button
+          key={n}
+          aria-label={`Page ${n}`}
+          aria-current={n === current ? 'page' : undefined}
+          className={`${btn} ${n === current ? 'border-primary bg-primary text-white' : 'border-border bg-card text-ink hover:bg-page'}`}
+          onClick={() => onChange(n)}
+        >
+          {n}
+        </button>
+      ))}
+      <button className={`${btn} border-border bg-card text-ink hover:bg-page`} disabled={current >= count} onClick={() => onChange(current + 1)}>
+        Next
+      </button>
+    </nav>
   )
 }

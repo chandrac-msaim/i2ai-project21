@@ -231,6 +231,37 @@ def template_reason(s: Suggestion, track_code: str) -> str:
     return text
 
 
+def interest_link(s, track_code: str) -> str:
+    """Short, number-free reason for a student-facing bullet. Only reviewed topics are named (see public_interest);
+    any other typed interest is shown as "your confirmed interests" so free text is never echoed as advice."""
+    topic = public_interest(s.matched_interest)
+    named = f"your interest in {topic}" if topic in ACADEMIC_TOPICS else "your confirmed interests"
+    if s.group_code == "interest_match" and s.matched_interest:
+        text = f"matches {named}"
+    elif s.matched_interest:
+        text = f"popular with {track_code} students and close to {named}"
+    else:
+        text = f"popular with {track_code} students"
+    return text
+
+
+def elective_sentence(s, track_code: str) -> str:
+    """Full sentences for the schedule explanation: why this elective was proposed. Built from the scoring facts only
+    (matched interest, group, flags); no scores, no course codes. The chosen section never clashes with a core course."""
+    topic = public_interest(s.matched_interest)
+    named = f"your interest in {topic}" if topic in ACADEMIC_TOPICS else "your confirmed interests"
+    if s.group_code == "interest_match" and s.matched_interest:
+        why = f"it matches {named}, and it was one of the closest matches among the courses offered this term"
+    elif s.matched_interest:
+        why = f"it is popular with {track_code} students and is also close to {named}"
+    else:
+        why = f"it is popular with {track_code} students this term"
+    text = f"{s.title} is suggested because {why}. It fits around your core courses without a time clash."
+    if "few_seats" in s.flags:
+        text += " Few seats are left, so register early."
+    return text
+
+
 def reason_prompt(top: list[Suggestion], decision: ElectiveSuggestionsOut) -> str:
     # The vector scorer has already used the full interest. Free text does not
     # need to cross a second boundary into generated advice.

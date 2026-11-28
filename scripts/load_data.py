@@ -26,6 +26,8 @@ import psycopg
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reference_data as ref  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
+from app.llm.academic_topics import interest_category  # noqa: E402  (pure Python, no app imports)
 
 ROOT = Path(__file__).resolve().parent.parent
 SEED = 42
@@ -619,7 +621,7 @@ class Loader:
                     bucket = self.rng.choices(["confirmed", "suggested", "none"], [0.4, 0.3, 0.3])[0]
                 if bucket != "none":
                     for label in persona["interests"]:
-                        interest_rows.append((s["id"], label, "resume", bucket,
+                        interest_rows.append((s["id"], label, "resume", bucket, interest_category(label),
                                               now - timedelta(days=30) if bucket == "confirmed" else None))
 
         self.many("""INSERT INTO enrollments (student_id, course_code, term_code, section_id, units, status, grade)
@@ -628,8 +630,8 @@ class Loader:
                      VALUES (%s,%s,%s,%s,%s,%s)""", waiver_rows, "course_waivers")
         self.many("""INSERT INTO student_documents (student_id, doc_type, filename, text_content)
                      VALUES (%s,%s,%s,%s)""", doc_rows, "student_documents")
-        self.many("""INSERT INTO student_interests (student_id, label, source, status, confirmed_at)
-                     VALUES (%s,%s,%s,%s,%s)""", interest_rows, "student_interests")
+        self.many("""INSERT INTO student_interests (student_id, label, source, status, category, confirmed_at)
+                     VALUES (%s,%s,%s,%s,%s,%s)""", interest_rows, "student_interests")
 
         # seats: our students + other registrants; S27 partly filled with a few nearly full sections
         for sid, info in self.sections.items():
@@ -639,8 +641,8 @@ class Loader:
             term = info["term"]
             if term in ("F26", "M26"):
                 enrolled = ours + round(max(0, cap - ours) * self.rng.uniform(0.5, 0.95))
-            elif term == ref.PLANNING_TERM:
-                enrolled = (cap - self.rng.randint(0, 2)) if self.rng.random() < 0.08 \
+            elif term == ref.PLANNING_TERM:  # a few sections are nearly or completely full, the rest are open
+                enrolled = (cap - self.rng.choice((0, 0, 1, 2))) if self.rng.random() < 0.08 \
                     else round(cap * self.rng.uniform(0.0, 0.6) * (0.5 + self.latent_demand[info["course"]]))
             else:
                 enrolled = round(cap * self.rng.uniform(0.0, 0.3))

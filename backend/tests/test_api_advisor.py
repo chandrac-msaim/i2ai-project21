@@ -150,6 +150,9 @@ def test_review_page_shows_the_ai_draft_and_what_the_student_changed(api):
     assert page["recorded_checks"]["stage"] == "submit" and len(page["recorded_checks"]["checks"]) == 7
     assert len(page["schedule"]["checks"]) == 7 and page["schedule"]["valid"] is True  # live
     assert page["ai_explanation"] and page["load_rationale"].startswith("48 of 54 units")
+    # the advisor reads the explanation about the student, not to the student
+    assert page["ai_explanation"] == page["schedule"]["ai_explanation"]
+    assert "your " not in page["ai_explanation"].lower() and "the student" in page["ai_explanation"]
     assert page["ai_run"]["agent_name"] == "schedule" and "save_schedule" in page["ai_run"]["tools"]
     assert page["ai_run"]["llm_provider"] == "fake"
     assert [m["body"] for m in page["messages"]] == [SEEDED, "I swapped one elective."]
@@ -324,6 +327,7 @@ ROUTES = [
     ("GET", "/students/me/dashboard", {STUDENT}),
     ("GET", "/students/me/interests", {STUDENT}),
     ("POST", "/students/me/interests", {STUDENT}),
+    ("PUT", "/students/me/career-goal", {STUDENT}),
     ("PATCH", "/students/me/interests/1", {STUDENT}),
     ("POST", "/students/me/documents", {STUDENT}),
     ("POST", "/schedules/build", {STUDENT}),

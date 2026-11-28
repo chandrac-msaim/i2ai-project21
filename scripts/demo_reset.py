@@ -32,6 +32,9 @@ SEATS_FILE = ROOT / "data" / "demo" / ".seats.json"
 MODES = {"spring": ("2026-11-07", "Spring 2027"), "fall": ("2026-07-15", "Fall 2026")}  # (APP_TODAY, term label)
 SPRING_STUDENTS = [("Priya", "Raman"), ("Daniel", "Okafor"), ("Alex", "Rivera")]
 FALL_STUDENTS = [("Selin", "Aksoy"), ("Jonas", "Lindgren"), ("Imani", "Thompson")]
+# Sample students with risk flags (scripts/demo_risk_samples.py); removed again by the spring reset.
+RISK_SAMPLE_IDS = ["S0060", "S0065", "S0075", "S0080", "S0085", "S0090", "S0095"]
+ENROLLMENTS_FILE = ROOT / "data" / "demo" / ".risk_samples.json"  # history rows the sample script removed (BEHIND_PACE)
 
 
 def student_ids(conn, mode: str) -> list[str]:
@@ -90,6 +93,30 @@ def fix_message_count(conn, removed: dict[str, int], ids: list[str], mode: str) 
     """The seeded Priya message is put back, so it does not count as 'removed' on the second run."""
     if mode == "spring":
         removed["messages"] = max(0, removed["messages"] - 1)
+
+
+def reset_risk_samples(conn) -> dict[str, int]:
+    """Remove the schedules, flags and messages of the risk-sample students and put back history rows removed for them."""
+    ids = RISK_SAMPLE_IDS
+    conn.execute("""UPDATE agent_runs SET schedule_id = NULL
+                    WHERE schedule_id IN (SELECT schedule_id FROM schedules WHERE student_id = ANY(%s))""", (ids,))
+    conn.execute("UPDATE schedules SET built_by_run_id = NULL, previous_schedule_id = NULL WHERE student_id = ANY(%s)", (ids,))
+    removed = {}
+    for label, table in (("sample messages", "messages"), ("sample notifications", "notifications"),
+                         ("sample risk_flags", "risk_flags"), ("sample suggestions", "elective_suggestions"),
+                         ("sample schedules", "schedules")):
+        removed[label] = conn.execute(f"DELETE FROM {table} WHERE student_id = ANY(%s)", (ids,)).rowcount
+    restored = 0
+    if ENROLLMENTS_FILE.exists():
+        for r in json.loads(ENROLLMENTS_FILE.read_text(encoding="utf-8")):
+            restored += conn.execute(
+                """INSERT INTO enrollments (enrollment_id, student_id, course_code, term_code, section_id, units, status, grade)
+                   VALUES (%(enrollment_id)s, %(student_id)s, %(course_code)s, %(term_code)s, %(section_id)s, %(units)s,
+                           %(status)s, %(grade)s)
+                   ON CONFLICT (enrollment_id) DO UPDATE SET status = EXCLUDED.status, grade = EXCLUDED.grade""", r).rowcount
+        ENROLLMENTS_FILE.unlink()
+    removed["sample history restored"] = restored
+    return removed
 
 
 def restore_seats(conn) -> int:
@@ -153,6 +180,8 @@ def main() -> None:
                      "Run scripts/load_data.py --reset (and embed_courses.py) first.")
         removed = reset_students(conn, ids, args.mode)
         fix_message_count(conn, removed, ids, args.mode)
+        if args.mode == "spring":
+            removed |= reset_risk_samples(conn)
         seats = restore_seats(conn)
         conn.commit()
 

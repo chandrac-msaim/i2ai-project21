@@ -15,8 +15,8 @@ import {
 import { useGet } from '../api/useApi'
 import { useAuth } from '../auth'
 import { AdvisorTopBar, PageShell } from '../components/TopBar'
-import { Badge, Button, Card, CardTitle, ErrorState, PageSkeleton } from '../components/ui'
-import { loadSummary, modalityLabel, seatsLabel, unitsLabel } from '../lib/format'
+import { Badge, Button, Card, CardTitle, ErrorState, ExplanationText, PageSkeleton, WeekSummaryLine } from '../components/ui'
+import { loadSummary, enrollmentLabel, modalityLabel, unitsLabel } from '../lib/format'
 import { FLAG_LABEL } from './AdvisorCaseload'
 
 const enc = encodeURIComponent
@@ -98,6 +98,7 @@ function Body({ d, readOnly, reload }: { d: AdvisorScheduleView; readOnly: boole
             <span className={st.below_min_qpa ? 'font-semibold text-danger-text' : ''}>{st.qpa == null ? '-' : num(st.qpa).toFixed(2)}</span> ·{' '}
             {num(st.units_completed)} units done
           </p>
+          {st.career_goal && <p className="mt-1 text-[15px]"><strong>Career goal:</strong> {st.career_goal}</p>}
         </div>
         <Badge tone={chip.tone} className="px-4 py-1.5">{chip.label}</Badge>
       </div>
@@ -182,10 +183,10 @@ function AiCard({ d }: { d: AdvisorScheduleView }) {
   return (
     <Card>
       <CardTitle>How the AI built this</CardTitle>
-      <p className="whitespace-pre-line">{d.ai_explanation || 'No explanation was saved for this schedule.'}</p>
+      <ExplanationText text={d.ai_explanation} />
       {d.removed_from_ai_draft.length > 0 && (
         <p className="mt-3 text-[14px]">
-          <strong>Left out by the student:</strong> {d.removed_from_ai_draft.map((c) => `${c.course_code} ${c.title}`).join('; ')}
+          <strong>Left out by the student:</strong> {d.removed_from_ai_draft.map((c) => c.title).join('; ')}
         </p>
       )}
       {run && (
@@ -250,13 +251,14 @@ function ScheduleCard({ d, state, setState, canRecheck }: { d: AdvisorScheduleVi
         {load.aiDraft && <p className="mt-1 text-muted">When the AI built the draft: {load.aiDraft}</p>}
         {extended && <p className="mt-1 text-warning-text">Extended load: {total} units is above {s.max_units}. {s.extended_allowed ? `Allowed because the QPA is above ${num(s.extended_units_min_qpa).toFixed(2)}.` : 'Not allowed for this QPA.'}</p>}
       </div>
+      <WeekSummaryLine summary={s.summary} />
     </Card>
   )
 }
 
 function Row({ i, original }: { i: ScheduleItem; original?: string }) {
   const changed = i.added_by === 'student' && i.item_type === 'elective'
-  const meta = [i.days_times, modalityLabel(i.modality), i.seats_left != null ? seatsLabel(i.seats_left) : null].filter(Boolean).join(' · ')
+  const meta = [i.days_times, modalityLabel(i.modality), enrollmentLabel(i)].filter(Boolean).join(' · ')
   return (
     <div className={`flex items-start gap-4 border-b border-border px-2 py-3.5 last:border-b-0 ${changed ? 'bg-changed-bg' : ''}`}>
       <span className="w-16 shrink-0 pt-px font-mono text-[14px] font-medium">{i.course_code}</span>
@@ -266,6 +268,7 @@ function Row({ i, original }: { i: ScheduleItem; original?: string }) {
           {changed && <Badge tone="warning">Changed by student</Badge>}
           {i.is_conditional && <Badge tone="blue">Conditional</Badge>}
           {i.needs_approval && <Badge tone="info">Needs approval</Badge>}
+          {i.seats_left === 0 && <Badge tone="danger">Full</Badge>}
         </div>
         <p className="text-[13px] text-muted">
           {meta}

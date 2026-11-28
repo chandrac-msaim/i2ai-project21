@@ -2,6 +2,7 @@
 
 Each test runs inside a rolled-back transaction (the `api` fixture); the LLM and the email sender are fakes.
 """
+import re
 import uuid
 
 import pytest
@@ -528,3 +529,62 @@ def test_api_tests_leave_nothing_behind(db):
         StudentDocument.student_id == "S0126")) == 2  # only the two seeded ones
     assert db.scalar(select(func.count()).select_from(StudentInterest).where(
         StudentInterest.student_id == "S0126", StudentInterest.source == "manual")) == 0
+
+
+# ---------- 11 Nov feedback: categories, career goal, capacity, week summary ----------
+
+def test_interest_categories_are_set_from_the_label_or_chosen(api):
+    auto = api.post("alex", "/students/me/interests", json={"label": "Leadership"}).json()
+    assert auto["category"] == "soft_skill"
+    assert api.post("alex", "/students/me/interests", json={"label": "Cloud"}).json()["category"] == "technical"
+    chosen = api.post("alex", "/students/me/interests", json={"label": "Aviation", "category": "domain"}).json()
+    assert chosen["category"] == "domain"
+    assert api.post("alex", "/students/me/interests", json={"label": "x1", "category": "career"}).status_code == 422
+
+
+def test_career_goal_is_one_confirmed_career_interest(api):
+    r = api.call("alex", "PUT", "/students/me/career-goal", json={"text": "  ML engineer   in healthcare "})
+    assert r.status_code == 200 and r.json()["career_goal"] == "ML engineer in healthcare"
+    row = api.db.scalar(select(StudentInterest).where(StudentInterest.student_id == "S0126",
+                                                      StudentInterest.category == "career"))
+    assert row.status == "confirmed" and row.embedding is not None  # used by the elective matching
+    api.call("alex", "PUT", "/students/me/career-goal", json={"text": "Product manager"})
+    goals = api.get("alex", "/students/me/interests").json()
+    assert goals["career_goal"] == "Product manager"
+    assert [i["label"] for i in goals["confirmed"] if i["category"] == "career"] == ["Product manager"]  # one at a time
+    assert api.db.get(StudentInterest, row.interest_id).status == "removed"  # the old row is kept
+    cleared = api.call("alex", "PUT", "/students/me/career-goal", json={"text": ""}).json()
+    assert cleared["career_goal"] is None
+    assert api.call("alex", "PUT", "/students/me/career-goal", json={"text": "x" * 61}).status_code == 422
+
+
+def test_schedule_view_has_capacity_and_a_week_summary(api):
+    v = build(api)
+    assert all(i["capacity"] is not None and i["enrolled"] is not None for i in v["items"])
+    assert all(i["capacity"] - i["enrolled"] == i["seats_left"] or i["seats_left"] == 0 for i in v["items"])
+    s = v["summary"]
+    assert s["class_days"] and set(s["campus_days"]) <= set(s["class_days"]) and s["weekly_hours"] > 0
+    assert s["in_person_courses"] + s["hybrid_courses"] + s["remote_courses"] == len(v["items"])
+
+
+def test_ai_explanation_is_a_short_bullet_list_with_full_names(api):
+    v = build(api)
+    lines = v["ai_explanation"].splitlines()
+    assert not lines[0].startswith("-") and all(x.startswith("- ") for x in lines[1:])
+    titles = [i["title"] for i in v["items"]]
+    assert all(t in v["ai_explanation"] for t in titles if len(titles) < 30 and t)  # every course by its full name
+    assert not re.search(r"\b\d{2}-\d{3}\b|similarity", v["ai_explanation"])
+
+
+def test_week_summary_counts_days_and_hours():
+    from datetime import time
+    from types import SimpleNamespace as NS
+    from app.services.schedule_views import summarize_sections
+    m = lambda d, a, b: NS(day=d, start=time(*a), end=time(*b))  # noqa: E731
+    secs = [NS(modality="in_person", is_time_tba=False, meetings=[m("M", (18, 30), (21, 20)), m("W", (18, 30), (21, 20))]),
+            NS(modality="remote", is_time_tba=False, meetings=[m("T", (9, 0), (10, 30))]),
+            NS(modality="hybrid", is_time_tba=True, meetings=[])]
+    out = summarize_sections(secs)
+    assert out.class_days == ["Mon", "Tue", "Wed"] and out.campus_days == ["Mon", "Wed"]
+    assert out.weekly_hours == 7.2 and (out.in_person_courses, out.hybrid_courses, out.remote_courses) == (1, 1, 1)
+    assert out.courses_without_times == 1

@@ -67,6 +67,7 @@ class StudentInterest(Base):
     label: Mapped[str] = mapped_column(Text)
     source: Mapped[str] = mapped_column(Text)
     status: Mapped[str] = mapped_column(Text, server_default=text("'suggested'"))
+    category: Mapped[str] = mapped_column(Text, server_default=text("'technical'"))  # technical | soft_skill | domain | career
     embedding: Mapped[list[float] | None] = mapped_column(Vector(384))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
     confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 from app.agents import InterestExtractor, RequirementsAgent
 from app.agents.requirements_agent import DegreeAuditOut
 from app.llm import LLMClient
+from app.llm.academic_topics import INTEREST_CATEGORIES, interest_category
 from app.models import Advisor, AuditLog, Enrollment, Message, Student, StudentDocument, StudentInterest, Track, User
 from app.services.program_info import ProgramInfo, program_of_student
 from app.services.schedule_views import current_schedule
@@ -58,17 +59,19 @@ class InterestView(BaseModel):
     label: str
     source: str
     status: str
+    category: str = "technical"  # technical | soft_skill | domain | career
     created_at: datetime
     confirmed_at: datetime | None
 
 
 class InterestLists(BaseModel):
     suggested: list[InterestView]
-    confirmed: list[InterestView]
+    confirmed: list[InterestView]  # includes the career goal (category 'career')
+    career_goal: str | None = None
 
 
 def _view(i: StudentInterest) -> InterestView:
-    return InterestView(interest_id=i.interest_id, label=i.label, source=i.source, status=i.status,
+    return InterestView(interest_id=i.interest_id, label=i.label, source=i.source, status=i.status, category=i.category,
                         created_at=i.created_at, confirmed_at=i.confirmed_at)
 
 
@@ -76,12 +79,16 @@ def list_interests(db: Session, student_id: str) -> InterestLists:
     rows = db.scalars(select(StudentInterest).where(StudentInterest.student_id == student_id,
                                                     StudentInterest.status != "removed")
                       .order_by(StudentInterest.interest_id)).all()
+    goal = next((i.label for i in rows if i.status == "confirmed" and i.category == "career"), None)
     return InterestLists(suggested=[_view(i) for i in rows if i.status == "suggested"],
-                         confirmed=[_view(i) for i in rows if i.status == "confirmed"])
+                         confirmed=[_view(i) for i in rows if i.status == "confirmed"], career_goal=goal)
 
 
-def add_manual_interest(db: Session, student_id: str, label: str) -> InterestView:
+def add_manual_interest(db: Session, student_id: str, label: str, category: str | None = None) -> InterestView:
     label = " ".join(label.split())  # trim and collapse inner whitespace
+    if category is not None and category not in INTEREST_CATEGORIES[:3]:  # 'career' only through the career-goal field
+        raise InterestInvalid("The category must be technical, soft_skill or domain")
+    category = category or interest_category(label)
     if not label:
         raise InterestInvalid("The interest cannot be empty")
     if len(label) > MAX_LABEL:
@@ -94,14 +101,44 @@ def add_manual_interest(db: Session, student_id: str, label: str) -> InterestVie
     embedding = embed_text(label)
     if existing is not None:  # the student removed it earlier and now types it again: bring the row back
         existing.status, existing.source, existing.confirmed_at, existing.embedding = "confirmed", "manual", now, embedding
+        existing.category = category
         interest = existing
     else:
         interest = StudentInterest(student_id=student_id, label=label, source="manual", status="confirmed",
-                                   confirmed_at=now, embedding=embedding)
+                                   confirmed_at=now, embedding=embedding, category=category)
         db.add(interest)
     db.flush()
     _audit(db, student_id, "interest_added", interest, {"source": "manual"})
     return _view(interest)
+
+
+def set_career_goal(db: Session, student_id: str, text: str) -> InterestLists:
+    """One career goal per student, stored as a confirmed interest with category 'career' so the elective matching
+    uses it like any confirmed interest. A new goal removes the old one (the row stays); empty text clears the goal."""
+    goal = " ".join(text.split())
+    if len(goal) > MAX_LABEL:
+        raise InterestInvalid(f"The career goal is {len(goal)} characters; at most {MAX_LABEL}")
+    now = datetime.now(timezone.utc)
+    for old in db.scalars(select(StudentInterest).where(
+            StudentInterest.student_id == student_id, StudentInterest.category == "career",
+            StudentInterest.status != "removed", func.lower(StudentInterest.label) != goal.lower())):
+        old.status = "removed"
+        _audit(db, student_id, "career_goal_removed", old, {})
+    if goal:
+        row = db.scalar(select(StudentInterest).where(StudentInterest.student_id == student_id,
+                                                      func.lower(StudentInterest.label) == goal.lower()))
+        if row is None:
+            row = StudentInterest(student_id=student_id, label=goal, source="manual", status="confirmed",
+                                  category="career", confirmed_at=now, embedding=embed_text(goal))
+            db.add(row)
+        else:
+            row.status, row.category, row.confirmed_at = "confirmed", "career", now
+            if row.embedding is None:
+                row.embedding = embed_text(goal)
+        db.flush()
+        _audit(db, student_id, "career_goal_set", row, {})
+    db.flush()
+    return list_interests(db, student_id)
 
 
 def set_interest_status(db: Session, student_id: str, interest_id: int, action: str) -> InterestView:

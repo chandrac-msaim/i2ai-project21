@@ -12,6 +12,11 @@ router = APIRouter(prefix="/students/me", tags=["student"])
 
 class InterestIn(BaseModel):
     label: str
+    category: Literal["technical", "soft_skill", "domain"] | None = None  # None = chosen from the label
+
+
+class CareerGoalIn(BaseModel):
+    text: str = ""  # empty clears the goal
 
 
 class InterestAction(BaseModel):
@@ -35,9 +40,17 @@ def interests(user: StudentUser, db: DB) -> portal.InterestLists:
 @router.post("/interests", response_model=portal.InterestView, status_code=status.HTTP_201_CREATED)
 def add_interest(body: InterestIn, user: StudentUser, db: DB) -> portal.InterestView:
     """A typed interest is saved at once as source 'manual', status 'confirmed', with its embedding."""
-    created = portal.add_manual_interest(db, user.student_id, body.label)
+    created = portal.add_manual_interest(db, user.student_id, body.label, body.category)
     db.commit()
     return created
+
+
+@router.put("/career-goal", response_model=portal.InterestLists)
+def career_goal(body: CareerGoalIn, user: StudentUser, db: DB) -> portal.InterestLists:
+    """Save (or clear, with empty text) the one career goal. It counts as a confirmed interest for elective matching."""
+    lists = portal.set_career_goal(db, user.student_id, body.text)
+    db.commit()
+    return lists
 
 
 @router.patch("/interests/{interest_id}", response_model=portal.InterestView)

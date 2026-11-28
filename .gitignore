@@ -30,6 +30,7 @@ frontend/.vite/
 
 # --- Demo helper state (written by scripts/demo_reset.py) ---
 data/demo/.seats.json
+data/demo/.risk_samples.json
 
 # --- Logs and scratch ---
 *.log

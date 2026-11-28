@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, ApiError } from '../api/client'
-import type { Dashboard, InterestLists, InterestView, TermPicker, UploadResult } from '../api/types'
+import { CATEGORY_LABEL, type Dashboard, type InterestCategory, type InterestLists, type InterestView, type TermPicker, type UploadResult } from '../api/types'
 import { useGet } from '../api/useApi'
 import { PageShell, StudentTopBar } from '../components/TopBar'
 import { Badge, Button, Card, EmptyState, ErrorState, PageSkeleton } from '../components/ui'
@@ -41,7 +41,7 @@ export default function ConfirmInterests() {
   const background = lists.data
     ? [...lists.data.suggested, ...lists.data.confirmed.filter((i) => i.source !== 'manual')].sort((a, b) => a.interest_id - b.interest_id)
     : []
-  const own = lists.data?.confirmed.filter((i) => i.source === 'manual') ?? []
+  const own = lists.data?.confirmed.filter((i) => i.source === 'manual' && i.category !== 'career') ?? []
   const keptCount = lists.data?.confirmed.length ?? 0
 
   async function act(i: InterestView, action: 'confirm' | 'remove') {
@@ -99,6 +99,8 @@ export default function ConfirmInterests() {
 
               <AddOwn own={own} onChanged={lists.reload} onRemove={(i) => act(i, 'remove')} busyId={busyId} />
 
+              <CareerGoal current={lists.data.career_goal ?? ''} onSaved={lists.setData} />
+
               <div className="mt-8 rounded-card border border-dashed border-border bg-page px-5 py-4">
                 <p className="flex items-center gap-3">
                   <span className="font-semibold">Favourite professors</span>
@@ -144,7 +146,10 @@ function SuggestionCard({ i, busy, busyAction, onAct }: { i: InterestView; busy:
       className={`flex items-center gap-4 rounded-card border px-5 py-4 ${kept ? 'border-primary/40 bg-primary-soft/50' : 'border-border bg-card'}`}
     >
       <div className="min-w-0 flex-1">
-        <p className="font-semibold">{i.label}</p>
+        <p className="flex flex-wrap items-center gap-2 font-semibold">
+          {i.label}
+          {i.category && <Badge>{CATEGORY_LABEL[i.category]}</Badge>}
+        </p>
         <p className="text-[14px] text-muted">{SOURCE_LINE[i.source]}</p>
       </div>
       {kept ? (
@@ -163,6 +168,7 @@ function SuggestionCard({ i, busy, busyAction, onAct }: { i: InterestView; busy:
 
 function AddOwn({ own, onChanged, onRemove, busyId }: { own: InterestView[]; onChanged: () => void; onRemove: (i: InterestView) => void; busyId: number | null }) {
   const [label, setLabel] = useState('')
+  const [category, setCategory] = useState<'' | Exclude<InterestCategory, 'career'>>('') // '' = the backend chooses from the label
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -172,7 +178,7 @@ function AddOwn({ own, onChanged, onRemove, busyId }: { own: InterestView[]; onC
     setBusy(true)
     setError(null)
     try {
-      await api.post<InterestView>('/students/me/interests', { label })
+      await api.post<InterestView>('/students/me/interests', { label, category: category || null })
       setLabel('')
       onChanged()
     } catch (err) {
@@ -194,6 +200,17 @@ function AddOwn({ own, onChanged, onRemove, busyId }: { own: InterestView[]; onC
           value={label}
           onChange={(e) => setLabel(e.target.value)}
         />
+        <select
+          aria-label="Type of interest"
+          className="h-12 rounded-control border border-border bg-card px-3 text-ink"
+          value={category}
+          onChange={(e) => setCategory(e.target.value as typeof category)}
+        >
+          <option value="">Type: automatic</option>
+          <option value="technical">Technical skill</option>
+          <option value="soft_skill">Soft skill</option>
+          <option value="domain">Industry and domain</option>
+        </select>
         <Button type="submit" variant="outline" className="h-12" disabled={busy || !label.trim()}>
           Add
         </Button>
@@ -203,7 +220,7 @@ function AddOwn({ own, onChanged, onRemove, busyId }: { own: InterestView[]; onC
         <ul className="mt-3 flex flex-wrap gap-2">
           {own.map((i) => (
             <li key={i.interest_id} className="flex items-center gap-2 rounded-full bg-primary-soft px-4 py-1.5 text-[14px] text-primary">
-              {i.label} · added by you
+              {i.label} · {i.category ? CATEGORY_LABEL[i.category] : 'interest'} · added by you
               <button aria-label={`Remove ${i.label}`} disabled={busyId === i.interest_id} className="text-primary/70 hover:text-primary" onClick={() => onRemove(i)}>
                 ×
               </button>
@@ -282,6 +299,51 @@ function UploadRow({ docType, title, onUploaded }: { docType: DocType; title: st
             : 'No new interests found in this file.'}
         </p>
       )}
+    </div>
+  )
+}
+
+
+function CareerGoal({ current, onSaved }: { current: string; onSaved: (lists: InterestLists) => void }) {
+  const [text, setText] = useState(current)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [saved, setSaved] = useState(false)
+
+  async function save(e: FormEvent) {
+    e.preventDefault()
+    setBusy(true)
+    setError(null)
+    setSaved(false)
+    try {
+      onSaved(await api.put<InterestLists>('/students/me/career-goal', { text }))
+      setSaved(true)
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Could not save your career goal')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="mt-8">
+      <h3 className="mb-1 font-semibold">Your career goal <span className="font-normal text-muted">(optional)</span></h3>
+      <p className="mb-2 text-[14px] text-muted">One line, for example: machine learning engineer in healthcare. It helps choose electives and your advisor sees it.</p>
+      <form onSubmit={save} className="flex gap-3">
+        <input
+          className="h-12 flex-1 rounded-control border border-border bg-card px-4 focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          placeholder="Where do you want to work after the program?"
+          aria-label="Your career goal"
+          maxLength={60}
+          value={text}
+          onChange={(e) => { setText(e.target.value); setSaved(false) }}
+        />
+        <Button type="submit" variant="outline" className="h-12" disabled={busy || text.trim() === current.trim()}>
+          {busy ? 'Saving…' : 'Save goal'}
+        </Button>
+      </form>
+      {saved && <p role="status" className="mt-2 text-[14px] text-success-text">{text.trim() ? 'Career goal saved.' : 'Career goal cleared.'}</p>}
+      {error && <p role="alert" className="mt-2 text-[14px] text-danger-text">{error}</p>}
     </div>
   )
 }

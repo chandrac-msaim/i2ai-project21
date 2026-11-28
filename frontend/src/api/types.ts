@@ -42,13 +42,24 @@ export interface InterestView {
   label: string
   source: 'resume' | 'undergrad' | 'manual' | 'ai_suggested'
   status: 'suggested' | 'confirmed' | 'removed'
+  category?: InterestCategory
   created_at: string
   confirmed_at: string | null
+}
+
+export type InterestCategory = 'technical' | 'soft_skill' | 'domain' | 'career'
+
+export const CATEGORY_LABEL: Record<InterestCategory, string> = {
+  technical: 'Technical skill',
+  soft_skill: 'Soft skill',
+  domain: 'Industry and domain',
+  career: 'Career goal',
 }
 
 export interface InterestLists {
   suggested: InterestView[]
   confirmed: InterestView[]
+  career_goal?: string | null
 }
 
 export interface UploadResult {
@@ -154,6 +165,8 @@ export interface ScheduleItem {
   days_times: string | null
   modality: string | null
   seats_left: number | null
+  capacity?: number | null
+  enrolled?: number | null
   is_conditional: boolean
   needs_approval: boolean
   match_score: number | null
@@ -169,6 +182,9 @@ export interface ScheduleCheck {
   detail: string
   advisor_flag: boolean
 }
+
+export type { WeekSummary } from '../components/ui'
+import type { WeekSummary } from '../components/ui'
 
 export interface ScheduleView {
   schedule_id: string
@@ -202,6 +218,7 @@ export interface ScheduleView {
   can_discard: boolean
   can_withdraw: boolean
   can_resubmit: boolean
+  summary?: WeekSummary | null
 }
 
 export interface HistoryItem {
@@ -253,6 +270,8 @@ export interface CourseHit {
   level: string | null
   offered_sections: number
   seats_left: number | null
+  capacity?: number | null
+  enrolled?: number | null
   check: RuleVerdict | null
 }
 
@@ -261,6 +280,8 @@ export interface CourseSection {
   days_times: string
   modality: string
   seats_left: number | null
+  capacity?: number | null
+  enrolled?: number | null
   instructors: string[]
 }
 
@@ -339,6 +360,7 @@ export interface AdvisorScheduleView {
     advisor_name: string | null
     university_name: string
     program: ProgramInfo
+    career_goal?: string | null
   }
   schedule: ScheduleView
   ai_explanation: string | null

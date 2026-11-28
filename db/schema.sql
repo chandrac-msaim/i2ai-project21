@@ -358,6 +358,8 @@ CREATE TABLE student_interests (
     label         text NOT NULL,
     source        text NOT NULL CHECK (source IN ('resume','undergrad','manual','ai_suggested')),
     status        text NOT NULL DEFAULT 'suggested' CHECK (status IN ('suggested','confirmed','removed')),
+    category      text NOT NULL DEFAULT 'technical'
+                  CHECK (category IN ('technical','soft_skill','domain','career')),  -- 'career' = the career goal
     embedding     vector(384),
     created_at    timestamptz NOT NULL DEFAULT now(),
     confirmed_at  timestamptz,

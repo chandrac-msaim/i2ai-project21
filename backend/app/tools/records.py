@@ -18,6 +18,7 @@ from app.models import (
     ElectiveSuggestion,
     StudentInterest,
 )
+from app.llm.academic_topics import interest_category
 from app.services import schedule_lifecycle
 from app.services.schedule_lifecycle import SavedSchedule, ScheduleConflict, ScheduleItemDraft  # noqa: F401
 from app.tools.student import InterestLabel
@@ -99,7 +100,8 @@ def save_suggested_interests(db: Session, student_id: str, items: list[tuple[str
         if label.lower() in have:
             continue
         have.add(label.lower())
-        db.add(StudentInterest(student_id=student_id, label=label, source=source, status="suggested"))
+        db.add(StudentInterest(student_id=student_id, label=label, source=source, status="suggested",
+                               category=interest_category(label)))
         saved.append(InterestLabel(label=label, source=source, status="suggested"))
     if saved:
         db.add(AuditLog(actor_type="agent", actor_id="electives", action="interests_suggested",
