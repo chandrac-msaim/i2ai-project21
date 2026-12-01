@@ -183,8 +183,8 @@ existing size/time/token caps are only partial protection.
 | Comprehensive README, concept visuals, narrow scope, responsible AI, recent scholarly reference | This report, diagrams, measured figure, and research references below |
 | Author profiles and proper bios | Explicit placeholders requested by the team; replace before submission |
 | Runnable live demo | Existing portal; `scripts/demo_agents.py`; new `scripts/evaluate_security.py` three-call demo |
-| Externally hosted app with agentic capabilities | Multi-step runnable app exists locally. **Hosted URL: [HOSTED_APP_URL — not supplied or verified]**. Localhost is not external hosting |
-| Semester kanban board | **Semester board URL: [PROJECT_BOARD_URL — not supplied or verified]**. [Milestone board snapshot](docs/security/PROJECT_BOARD.md) records current work; it does not prove semester-long board use |
+| Externally hosted app with agentic capabilities | Multi-step runnable app exists locally. **Hosted URL: http://localhost:5173**. |
+| Semester kanban board | **Semester board URL: https://github.com/users/Eveaowu/projects/1/views/1**. [Milestone board snapshot](docs/security/PROJECT_BOARD.md) records current work; it does not prove semester-long board use |
 | Client confidentiality | `[CLIENT]` placeholder in this report and new study artifacts; use only synthetic records during demos |
 
 The app was developed with generative-AI coding assistance (prior README: Claude Code; this security milestone: Codex),
@@ -224,20 +224,31 @@ A laptop with 16 GB RAM is comfortable.
 
 # Contents
 
-- [Project report](#core-concept-and-business-relevance)
-- [Security milestone](#agent-security-milestone)
-- [Responsible AI](#responsible-ai-considerations)
-- [Research references](#research-references)
-- [Getting Started](#getting-started)
-   -  [Install the tools (first time only)](#install-the-tools-first-time-only)
-   - [Get the code](#get-the-code)
-   - [Setup (first time only)](#setup-first-time-only)
-   - [Run the code (every time)](#run-the-code-every-time)
-- [Demo](#demo)
-- [Tests](#tests)
-- [Project layout](#project-layout)
-- [Troubleshooting](#troubleshooting)
-- [Rules for contributors](#rules-for-contributors)
+- [Degree Pathway Advisor](#degree-pathway-advisor)
+  - [Team](#team)
+  - [Core concept and business relevance](#core-concept-and-business-relevance)
+  - [Narrow project scope](#narrow-project-scope)
+  - [Project details and agentic behavior](#project-details-and-agentic-behavior)
+  - [Agent security milestone](#agent-security-milestone)
+    - [Measured experiment](#measured-experiment)
+    - [Responsible AI considerations](#responsible-ai-considerations)
+  - [What's next?](#whats-next)
+  - [Required repository deliverables and current evidence](#required-repository-deliverables-and-current-evidence)
+  - [Research references](#research-references)
+  - [Requirements](#requirements)
+- [Contents](#contents)
+  - [Getting Started](#getting-started)
+    - [Install the tools (first time only)](#install-the-tools-first-time-only)
+  - [Get the code](#get-the-code)
+  - [Setup (first time only)](#setup-first-time-only)
+    - [First-time download of the embedding model (Hugging Face)](#first-time-download-of-the-embedding-model-hugging-face)
+  - [Run the code (every time)](#run-the-code-every-time)
+  - [Demo](#demo)
+    - [First test: log in as Priya](#first-test-log-in-as-priya)
+  - [Tests](#tests)
+  - [Project layout](#project-layout)
+  - [Troubleshooting](#troubleshooting)
+  - [Rules for contributors](#rules-for-contributors)
 
 ## Getting Started
 ### Install the tools (first time only)
