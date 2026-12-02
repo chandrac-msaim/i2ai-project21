@@ -9,7 +9,9 @@ dated card history before presenting that requirement as satisfied. Do not inven
 Final-handoff update on 2 Dec: the [actual semester board](https://github.com/users/Eveaowu/projects/1/views/1)
 is publicly accessible. [Dated issue evidence and its limits](../submission/FINAL_DELIVERABLE.md#semester-board)
 are recorded separately; this historical snapshot remains a security-milestone record.
-External app hosting remains unverified. `http://localhost:5173` is the local demo, not an external URL.
+Temporary external access was verified on 2 Dec: [public demo](https://skirts-nominated-string-abstract.trycloudflare.com).
+The host computer must stay online. See [scope and limitations](../submission/PUBLIC_DEMO.md);
+this does not establish permanent cloud hosting.
 
 | Done | In progress / owner confirmation | To do |
 |---|---|---|

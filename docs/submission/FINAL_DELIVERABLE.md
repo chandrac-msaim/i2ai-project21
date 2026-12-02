@@ -15,11 +15,13 @@ outside the prototype scope.
 - Research, methods and raw results: [security study](../security/SECURITY_STUDY.md).
 - Future-use skill and templates: [advising-demo](../../skills/advising-demo/skill.md).
 - Semester board: [i2ai GrayDI Project](https://github.com/users/Eveaowu/projects/1/views/1).
-- Local app: `http://localhost:5173`; local email inbox: `http://localhost:8025`.
+- [Temporary public HTTPS demo](https://skirts-nominated-string-abstract.trycloudflare.com); [setup and limits](PUBLIC_DEMO.md).
+- Local development app: `http://localhost:5173`; local email inbox: `http://localhost:8025`.
 
-**External deployment remains unverified.** Localhost opens only the presenter's machine and does not satisfy
-the externally hosted app requirement. Supply and test the real deployed URL before marking this item complete.
-No external deployment URL appears in the current repository or the retained demonstration runbooks.
+**Temporary external access was verified on 2 Dec 2026.** The real application is reachable through the linked
+HTTPS tunnel while the presenter's computer and services stay online. This is not permanent cloud hosting.
+Confirm whether temporary access meets the course's externally hosted app requirement before marking that
+criterion fully satisfied. No paid service was purchased.
 
 ## Four presentation parts
 
@@ -134,7 +136,7 @@ Explain actual use candidly. Do not infer the date work happened solely from a t
 | Criterion | Evidence to show or discuss |
 |---|---|
 | 1 Code demo | One fresh live `d10` comparison, with raw and accepted output distinguished. |
-| 2 Website or app | Working multi-step student/advisor flow; externally hosted URL still requires verification. |
+| 2 Website or app | Working multi-step student/advisor flow; temporary public URL is verified; permanent hosting is not provided. |
 | 3 Poster | Linked PDF with problem, data, five workflows, complete lifecycle, security flow and trial statistics. |
 | 4 Research paper | Explain StruQ's actual method, our specific adaptation and the training we did not reproduce. |
 | 5 Problem and approach | Narrow next-term planning and assigned-advisor review scope. |
@@ -149,8 +151,8 @@ Explain actual use candidly. Do not infer the date work happened solely from a t
 
 ## Remaining submission actions
 
-- Verify the genuine external application URL from a device outside the hosting machine. If none exists,
-  hosting remains an outstanding requirement; a local demo or static poster link does not satisfy it.
+- Verify the temporary public URL before presenting, keep the host computer online, and confirm that this
+  arrangement meets the instructor's hosting requirement. Permanent cloud hosting remains a separate step.
 - Confirm which repository/branch is the final Canvas submission target and merge approved changes there.
 - Rehearse both the live code concept and the student/advisor app flow. Use synthetic data only.
 - Submit the repository link, actual board link and verified hosted-app link as requested in Canvas.

@@ -1,0 +1,135 @@
+{
+  "date_local": "2026-12-02",
+  "public_url": "https://skirts-nominated-string-abstract.trycloudflare.com",
+  "hosting": "temporary Cloudflare Quick Tunnel to an isolated local demo",
+  "student": "maya.castillo@demo.graydi.local",
+  "schedule_model_provider": "ollama",
+  "interest_extraction_method": "llm",
+  "checks": [
+    {
+      "check": "Public HTTPS login page",
+      "status": 200,
+      "seconds": 0.42
+    },
+    {
+      "check": "Built JavaScript asset",
+      "status": 200,
+      "seconds": 0.21
+    },
+    {
+      "check": "Direct SPA advisor route",
+      "status": 200,
+      "seconds": 0.15
+    },
+    {
+      "check": "API authentication required",
+      "status": 401,
+      "seconds": 0.18
+    },
+    {
+      "check": "Synthetic Maya login",
+      "status": 200,
+      "seconds": 0.14
+    },
+    {
+      "check": "Synthetic advisor login",
+      "status": 200,
+      "seconds": 0.11
+    },
+    {
+      "check": "Student degree dashboard",
+      "status": 200,
+      "seconds": 0.25
+    },
+    {
+      "check": "Interest-file upload",
+      "status": 201,
+      "seconds": 3.04
+    },
+    {
+      "check": "Confirm extracted interest",
+      "status": 200,
+      "seconds": 0.88
+    },
+    {
+      "check": "Confirm extracted interest",
+      "status": 200,
+      "seconds": 0.07
+    },
+    {
+      "check": "Build next-term schedule",
+      "status": 201,
+      "seconds": 5.57
+    },
+    {
+      "check": "Edit elective and revalidate",
+      "status": 200,
+      "seconds": 0.26
+    },
+    {
+      "check": "Restore the suggested draft",
+      "status": 200,
+      "seconds": 0.38
+    },
+    {
+      "check": "Submit for advisor review",
+      "status": 200,
+      "seconds": 0.22
+    },
+    {
+      "check": "Student cannot decide",
+      "status": 403,
+      "seconds": 0.06
+    },
+    {
+      "check": "Advisor review",
+      "status": 200,
+      "seconds": 0.34
+    },
+    {
+      "check": "Advisor live recheck",
+      "status": 200,
+      "seconds": 0.1
+    },
+    {
+      "check": "Reject with feedback and email",
+      "status": 200,
+      "seconds": 1.9
+    },
+    {
+      "check": "Create revised draft version",
+      "status": 201,
+      "seconds": 0.21
+    },
+    {
+      "check": "Resubmit revised schedule",
+      "status": 200,
+      "seconds": 0.37
+    },
+    {
+      "check": "Approve and send notification",
+      "status": 200,
+      "seconds": 1.29
+    },
+    {
+      "check": "Student sees approved state",
+      "status": 200,
+      "seconds": 0.22
+    },
+    {
+      "check": "Decision email uses external URL",
+      "status": 200,
+      "seconds": 0.15
+    },
+    {
+      "check": "Mailpit contains synthetic decision email",
+      "status": "passed"
+    }
+  ],
+  "result": "passed",
+  "primary_demo_schedules_left_unchanged": true,
+  "adapter_regressions": {
+    "passed": 5,
+    "command": "python -m pytest tests/test_public_demo.py -q"
+  }
+}

@@ -4,6 +4,23 @@ An agentic academic-advising prototype for **[CLIENT]**, developed in the CMU MS
 Students confirm interests, receive a rule-checked draft for the next term, edit it, and submit it to their assigned
 advisor. **Rules decide, AI suggests, only an advisor approves.** The report uses a neutral client label; the team-approved poster carries the Gray DI name.
 
+## Public demo
+
+**Open the application: [https://skirts-nominated-string-abstract.trycloudflare.com](https://skirts-nominated-string-abstract.trycloudflare.com)**
+
+Verified on **2 Dec 2026**. This is the real application over a **temporary HTTPS tunnel** to the presenter's
+computer, with a separate synthetic-data database. Keep the host computer powered, online and awake, and leave
+Docker, Ollama, the app server and cloudflared running. The link stops when the tunnel stops and changes when
+a new Quick Tunnel is created. This is temporary external access, not a permanent cloud deployment.
+
+Demo password: `demo1234`. Student accounts: `alex.rivera@demo.graydi.local` (new),
+`priya.raman@demo.graydi.local` (continuing), `daniel.okafor@demo.graydi.local` (low QPA).
+Advisor: `morgan.lee@demo.graydi.local`. Use separate browser sessions for student and advisor.
+Use synthetic files only; demo visitors share the sample records. Mailpit stays local to the presenter.
+
+[Public-demo setup and limitations](docs/submission/PUBLIC_DEMO.md) ·
+[Executed public workflow checks](docs/submission/evidence/public-demo-2026-12-02.json)
+
 ## Team
 
 | Author and GitHub profile | Professional bio and project contribution |
@@ -228,7 +245,7 @@ existing size/time/token caps are only partial protection.
 | Comprehensive README, concept visuals, narrow scope, responsible AI, recent scholarly reference | This report, diagrams, measured figure, and research references below |
 | Author profiles and proper bios | Four verified names, public profile links and project-focused bios in Team |
 | Runnable live demo | Existing portal; `scripts/demo_agents.py`; new `scripts/evaluate_security.py` three-call demo |
-| Externally hosted app with agentic capabilities | Local demo: `http://localhost:5173`. **External deployment URL not yet verified. Localhost is not external hosting.** |
+| Externally accessible app with agentic capabilities | [Temporary live HTTPS demo](https://skirts-nominated-string-abstract.trycloudflare.com), verified 2 Dec. Host computer must remain running. This is not a permanent cloud deployment; confirm the course hosting requirement. [Details](docs/submission/PUBLIC_DEMO.md) |
 | Semester kanban board | [Actual semester board](https://github.com/users/Eveaowu/projects/1/views/1), publicly reviewed on 2 Dec. It contains dated meeting, data, development, feedback, poster and presentation issues. [Evidence and limitations](docs/submission/FINAL_DELIVERABLE.md#semester-board) |
 | Poster and client presentation | [Poster PDF](docs/poster/poster.pdf), [print panels](docs/poster/print-panels.pdf) and [editable SVG](docs/poster/poster-editable.svg); use synthetic records during demos |
 
@@ -270,6 +287,7 @@ A laptop with 16 GB RAM is comfortable.
 # Contents
 
 - [Degree Pathway Advisor](#degree-pathway-advisor)
+  - [Public demo](#public-demo)
   - [Team](#team)
   - [Final poster and review materials](#final-poster-and-review-materials)
   - [Technical requirements and implementation evidence](#technical-requirements-and-implementation-evidence)
