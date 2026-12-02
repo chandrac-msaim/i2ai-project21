@@ -1,0 +1,311 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48in" height="36in" viewBox="0 0 3456 2592">
+<rect x="0" y="0" width="3456" height="2592" fill="#FFFFFF" stroke="none"/>
+<rect x="0" y="0" width="3456" height="300" fill="#12313E" stroke="none"/>
+<text x="54" y="90" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF">CARNEGIE MELLON UNIVERSITY</text>
+<text x="54" y="136" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#FFFFFF">Heinz College</text>
+<text x="54" y="218" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#B4D8D4">INTRO TO AI</text>
+<text x="54" y="260" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#FFFFFF">Fall 2026</text>
+<text x="925" y="115" font-family="Arial, sans-serif" font-size="78" font-weight="700" fill="#FFFFFF">Gray DI Degree Pathway Advisor</text>
+<text x="925" y="185" font-family="Arial, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">AI Assisted Academic Planning</text>
+<text x="925" y="251" font-family="Arial, sans-serif" font-size="34" font-weight="400" fill="#B4D8D4">Rule checked schedules with human approval</text>
+<text x="2650" y="95" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">TEAM 21</text>
+<text x="2650" y="150" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">Client: Gray DI</text>
+<text x="2650" y="230" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#B4D8D4">System and security evaluation</text>
+<line x1="864" y1="310" x2="864" y2="2540" stroke="#CFDAD9" stroke-width="1"/>
+<line x1="864" y1="0" x2="864" y2="20" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="864" y1="2572" x2="864" y2="2592" stroke="#167978" stroke-width="2"/>
+<line x1="2592" y1="310" x2="2592" y2="2540" stroke="#CFDAD9" stroke-width="1"/>
+<line x1="2592" y1="0" x2="2592" y2="20" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="2592" y1="2572" x2="2592" y2="2592" stroke="#167978" stroke-width="2"/>
+<text x="54" y="383" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#167978">01</text>
+<text x="102" y="383" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#18343F">Advising challenge</text>
+<line x1="54" y1="400" x2="810" y2="400" stroke="#167978" stroke-width="2"/>
+<text x="54" y="448" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#18343F">Students and advisors reconcile degree progress,</text>
+<text x="54" y="486.28" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#18343F">interests, prerequisites, seats and course loads. Our portal</text>
+<text x="54" y="524.56" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#18343F">brings these facts together in a reviewable next-term plan.</text>
+<text x="54" y="660" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#167978">02</text>
+<text x="102" y="660" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#18343F">Student and advisor control</text>
+<line x1="54" y1="677" x2="810" y2="677" stroke="#167978" stroke-width="2"/>
+<text x="54" y="725" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18343F">Confirm preferences</text>
+<text x="54" y="764" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">Upload a resume or text file, confirm interests and add a career</text>
+<text x="54" y="799.64" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">goal.</text>
+<text x="54" y="863.28" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18343F">Edit the draft</text>
+<text x="54" y="902.28" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">Core courses stay locked. Students can add, swap or remove</text>
+<text x="54" y="937.92" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">electives with rule checks.</text>
+<text x="54" y="1001.56" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18343F">Review and decide</text>
+<text x="54" y="1040.56" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">The assigned advisor checks risks, approves or rejects, and</text>
+<text x="54" y="1076.2" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">sends feedback and a decision email.</text>
+<text x="54" y="1175" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#167978">03</text>
+<text x="102" y="1175" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#18343F">Data and current validation</text>
+<line x1="54" y1="1192" x2="810" y2="1192" stroke="#167978" stroke-width="2"/>
+<text x="54" y="1280" font-family="Arial, sans-serif" font-size="62" font-weight="700" fill="#167978">129</text>
+<text x="54" y="1322" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18343F">synthetic students</text>
+<text x="339" y="1280" font-family="Arial, sans-serif" font-size="62" font-weight="700" fill="#167978">187</text>
+<text x="339" y="1322" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18343F">active catalog courses</text>
+<text x="629" y="1280" font-family="Arial, sans-serif" font-size="62" font-weight="700" fill="#167978">2</text>
+<text x="629" y="1322" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18343F">seeded tracks</text>
+<text x="54" y="1400" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">Public course information supplies the catalog structure.</text>
+<text x="54" y="1435.64" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">Profiles, grades, enrollments, seats and popularity are</text>
+<text x="54" y="1471.2800000000002" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">synthetic demonstration data.</text>
+<text x="54" y="1575" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18343F">Student and preferences</text>
+<text x="54" y="1612" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#536872">History, QPA, confirmed topics, career goal</text>
+<line x1="54" y1="1632" x2="810" y2="1632" stroke="#CFDAD9" stroke-width="1"/>
+<text x="54" y="1670" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18343F">Course and section</text>
+<text x="54" y="1707" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#536872">Description, prerequisites, term, capacity</text>
+<line x1="54" y1="1727" x2="810" y2="1727" stroke="#CFDAD9" stroke-width="1"/>
+<text x="54" y="1765" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18343F">Schedule and audit</text>
+<text x="54" y="1802" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#536872">Selected courses, rule checks, advisor decision</text>
+<line x1="54" y1="1822" x2="810" y2="1822" stroke="#CFDAD9" stroke-width="1"/>
+<text x="54" y="1900" font-family="Arial, sans-serif" font-size="61" font-weight="700" fill="#167978">398</text>
+<text x="339" y="1900" font-family="Arial, sans-serif" font-size="61" font-weight="700" fill="#167978">35</text>
+<text x="629" y="1900" font-family="Arial, sans-serif" font-size="56" font-weight="700" fill="#167978">7 / 7</text>
+<text x="54" y="1940" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">backend tests</text>
+<text x="339" y="1940" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">frontend tests</text>
+<text x="629" y="1940" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">risk cases</text>
+<text x="54" y="1990" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18343F">Verified 29 Nov 2026 at 8f8547b in an isolated database. Frontend</text>
+<text x="54" y="2020.36" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18343F">production build passed.</text>
+<text x="54" y="2110" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#18343F">Research-informed design</text>
+<text x="54" y="2155" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">StruQ (USENIX Security 2025) separates instructions from untrusted</text>
+<text x="54" y="2186.68" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">data. We adapt that separation with JSON and deterministic checks.</text>
+<text x="54" y="2218.3599999999997" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">We did not train StruQ&#x27;s specialized model.</text>
+<text x="54" y="2305" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#18343F">Responsible AI</text>
+<text x="54" y="2350" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">Use synthetic records and minimize personal data. Students confirm</text>
+<text x="54" y="2381.68" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">interests and advisors retain approval. Evaluate popularity bias and</text>
+<text x="54" y="2413.3599999999997" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">English-topic coverage before real advising.</text>
+<text x="918" y="383" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#167978">04</text>
+<text x="966" y="383" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#18343F">Five coordinated workflows</text>
+<line x1="918" y1="400" x2="2538" y2="400" stroke="#167978" stroke-width="2"/>
+<text x="918" y="448" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#18343F">Python selects allowed tools and persists outcomes. Rules govern eligibility. Local AI supports interest extraction and</text>
+<text x="918" y="486.28" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#18343F">explanations. The assigned advisor controls approval.</text>
+<text x="918" y="570" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#18343F">1 Requirements</text>
+<text x="1263" y="570" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">Progress, QPA and remaining requirements</text>
+<text x="2188" y="570" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#167978">Rules and arithmetic</text>
+<text x="918" y="636" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#18343F">2 Electives</text>
+<text x="1263" y="636" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">Filter eligibility and rank confirmed interests</text>
+<text x="2188" y="636" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#167978">MiniLM + pgvector</text>
+<text x="918" y="702" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#18343F">3 Schedule</text>
+<text x="1263" y="702" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">Build, validate and repair within five attempts</text>
+<text x="2188" y="702" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#167978">Rules + guarded prose</text>
+<text x="918" y="768" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#18343F">4 Risk flags</text>
+<text x="1263" y="768" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">Determine flags and severity from academic facts</text>
+<text x="2188" y="768" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#167978">Rules + suggested actions</text>
+<text x="918" y="834" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#18343F">5 Compliance</text>
+<text x="1263" y="834" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">Check submission and authorize the advisor decision</text>
+<text x="2188" y="834" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#167978">Access checks + email</text>
+<line x1="918" y1="886" x2="2538" y2="886" stroke="#CFDAD9" stroke-width="1"/>
+<text x="918" y="963" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#167978">05</text>
+<text x="966" y="963" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#18343F">Schedule lifecycle</text>
+<line x1="918" y1="980" x2="2538" y2="980" stroke="#167978" stroke-width="2"/>
+<text x="918" y="1030" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#18343F">Every student edit triggers rule checks. Only the assigned advisor can decide.</text>
+<circle cx="1730" cy="1080" r="9" fill="#167978"/>
+<line x1="1730" y1="1092" x2="1730" y2="1220" stroke="#167978" stroke-width="2.5"/>
+<line x1="1730" y1="1220" x2="1724.2468935367497" y2="1209.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<line x1="1730" y1="1220" x2="1735.7531064632503" y2="1209.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<text x="1770" y="1125" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18343F">Schedule agent builds</text>
+<text x="1770" y="1162" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">Initial draft up to 54 units</text>
+<rect x="1390" y="1220" width="510" height="125" fill="#EAF3F1" stroke="#167978"/>
+<text x="1410" y="1258" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#18343F">Draft</text>
+<text x="1410" y="1295" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18343F">Editable electives and locked core courses</text>
+<line x1="1390" y1="1246" x2="1240" y2="1246" stroke="#167978" stroke-width="2.5"/>
+<line x1="1240" y1="1246" x2="1240" y2="1135" stroke="#167978" stroke-width="2.5"/>
+<line x1="1240" y1="1135" x2="1500" y2="1135" stroke="#167978" stroke-width="2.5"/>
+<line x1="1500" y1="1135" x2="1500" y2="1220" stroke="#167978" stroke-width="2.5"/>
+<line x1="1500" y1="1220" x2="1494.2468935367497" y2="1209.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<line x1="1500" y1="1220" x2="1505.7531064632503" y2="1209.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<text x="1000" y="1136" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18343F">Student edits</text>
+<text x="1000" y="1172" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">Rules re-checked</text>
+<rect x="2020" y="1220" width="460" height="115" fill="#F4F5F5" stroke="#167978"/>
+<text x="2040" y="1258" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#18343F">Discarded</text>
+<text x="2040" y="1295" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18343F">Student discards this draft</text>
+<line x1="1900" y1="1255" x2="2020" y2="1255" stroke="#167978" stroke-width="2.5"/>
+<line x1="2020" y1="1255" x2="2009.4690092573155" y2="1260.7531064632503" stroke="#167978" stroke-width="2.5"/>
+<line x1="2020" y1="1255" x2="2009.4690092573155" y2="1249.2468935367497" stroke="#167978" stroke-width="2.5"/>
+<text x="2020" y="1190" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">Student discards</text>
+<rect x="2020" y="1460" width="460" height="115" fill="#F4F5F5" stroke="#167978"/>
+<text x="2040" y="1498" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#18343F">Superseded</text>
+<text x="2040" y="1535" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18343F">A new version replaces this one</text>
+<line x1="1900" y1="1315" x2="1960" y2="1315" stroke="#167978" stroke-width="2.5"/>
+<line x1="1960" y1="1315" x2="1960" y2="1510" stroke="#167978" stroke-width="2.5"/>
+<line x1="1960" y1="1510" x2="2020" y2="1510" stroke="#167978" stroke-width="2.5"/>
+<line x1="2020" y1="1510" x2="2009.4690092573155" y2="1515.7531064632503" stroke="#167978" stroke-width="2.5"/>
+<line x1="2020" y1="1510" x2="2009.4690092573155" y2="1504.2468935367497" stroke="#167978" stroke-width="2.5"/>
+<text x="2020" y="1428" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">New version built</text>
+<rect x="1390" y="1620" width="510" height="125" fill="#EAF3F1" stroke="#167978"/>
+<text x="1410" y="1658" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#18343F">Submitted</text>
+<text x="1410" y="1695" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18343F">Awaiting assigned advisor review</text>
+<line x1="1620" y1="1345" x2="1620" y2="1620" stroke="#167978" stroke-width="2.5"/>
+<line x1="1620" y1="1620" x2="1614.2468935367497" y2="1609.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<line x1="1620" y1="1620" x2="1625.7531064632503" y2="1609.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<text x="1652" y="1465" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18343F">Student submits</text>
+<text x="1652" y="1502" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">Compliance agent passes</text>
+<line x1="1390" y1="1670" x2="1200" y2="1670" stroke="#167978" stroke-width="2.5"/>
+<line x1="1200" y1="1670" x2="1200" y2="1310" stroke="#167978" stroke-width="2.5"/>
+<line x1="1200" y1="1310" x2="1390" y2="1310" stroke="#167978" stroke-width="2.5"/>
+<line x1="1390" y1="1310" x2="1379.4690092573155" y2="1315.7531064632503" stroke="#167978" stroke-width="2.5"/>
+<line x1="1390" y1="1310" x2="1379.4690092573155" y2="1304.2468935367497" stroke="#167978" stroke-width="2.5"/>
+<text x="1235" y="1465" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">Student withdraws</text>
+<text x="1235" y="1502" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">before a decision</text>
+<rect x="1060" y="2000" width="550" height="125" fill="#FAEEEA" stroke="#167978"/>
+<text x="1080" y="2038" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#18343F">Rejected</text>
+<text x="1080" y="2075" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18343F">Advisor comment and email to student</text>
+<rect x="1990" y="2000" width="490" height="125" fill="#EAF3F1" stroke="#167978"/>
+<text x="2010" y="2038" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#18343F">Approved</text>
+<text x="2010" y="2075" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18343F">Locked plan and decision email</text>
+<line x1="1510" y1="1745" x2="1510" y2="1850" stroke="#167978" stroke-width="2.5"/>
+<line x1="1510" y1="1850" x2="1335" y2="1850" stroke="#167978" stroke-width="2.5"/>
+<line x1="1335" y1="1850" x2="1335" y2="2000" stroke="#167978" stroke-width="2.5"/>
+<line x1="1335" y1="2000" x2="1329.2468935367497" y2="1989.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<line x1="1335" y1="2000" x2="1340.7531064632503" y2="1989.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<text x="1370" y="1913" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">Advisor rejects with comment</text>
+<text x="1370" y="1950" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">Email sent</text>
+<line x1="1780" y1="1745" x2="1780" y2="1850" stroke="#167978" stroke-width="2.5"/>
+<line x1="1780" y1="1850" x2="2235" y2="1850" stroke="#167978" stroke-width="2.5"/>
+<line x1="2235" y1="1850" x2="2235" y2="2000" stroke="#167978" stroke-width="2.5"/>
+<line x1="2235" y1="2000" x2="2229.2468935367497" y2="1989.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<line x1="2235" y1="2000" x2="2240.7531064632503" y2="1989.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<text x="1990" y="1913" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">Advisor approves</text>
+<text x="1990" y="1950" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">Email sent</text>
+<line x1="1060" y1="2065" x2="970" y2="2065" stroke="#167978" stroke-width="2.5"/>
+<line x1="970" y1="2065" x2="970" y2="1280" stroke="#167978" stroke-width="2.5"/>
+<line x1="970" y1="1280" x2="1390" y2="1280" stroke="#167978" stroke-width="2.5"/>
+<line x1="1390" y1="1280" x2="1379.4690092573155" y2="1285.7531064632503" stroke="#167978" stroke-width="2.5"/>
+<line x1="1390" y1="1280" x2="1379.4690092573155" y2="1274.2468935367497" stroke="#167978" stroke-width="2.5"/>
+<text x="1000" y="1770" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">Student revises</text>
+<text x="1000" y="1806" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">New draft version</text>
+<line x1="2235" y1="2125" x2="2235" y2="2200" stroke="#167978" stroke-width="2.5"/>
+<line x1="2235" y1="2200" x2="2229.2468935367497" y2="2189.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<line x1="2235" y1="2200" x2="2240.7531064632503" y2="2189.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<circle cx="2235" cy="2213" r="10" fill="#167978"/>
+<text x="2262" y="2220" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">Complete</text>
+<text x="918" y="2300" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#18343F">Standard load: up to 54 units. A 55-60 unit plan requires cumulative QPA above 3.50. Above 60 units is blocked. Revisions return to the draft</text>
+<text x="918" y="2334.32" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#18343F">checks.</text>
+<text x="918" y="2415" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#18343F">React / TypeScript     FastAPI     PostgreSQL + pgvector     Ollama qwen2.5:3b</text>
+<line x1="918" y1="2463" x2="2538" y2="2463" stroke="#CFDAD9" stroke-width="1"/>
+<text x="918" y="2502" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#536872">Code, diagrams, study and raw trials: github.com/chandrac-msaim/i2ai-project21</text>
+<text x="918" y="2540" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#536872">Prototype scope: next-term planning and review. Actual enrollment and time savings are not evaluated.</text>
+<text x="2646" y="383" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#167978">06</text>
+<text x="2694" y="383" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#18343F">Security defense flow</text>
+<line x1="2646" y1="400" x2="3402" y2="400" stroke="#167978" stroke-width="2"/>
+<rect x="2646" y="453" width="756" height="79" fill="#EAF3F1" stroke="#167978"/>
+<text x="2664" y="484" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18343F">Untrusted interests / documents</text>
+<text x="2666" y="516" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#536872">Treat student text as lower-trust evidence</text>
+<line x1="3024" y1="532" x2="3024" y2="553" stroke="#167978" stroke-width="2"/>
+<line x1="3024" y1="553" x2="3018.2468935367497" y2="542.4690092573155" stroke="#167978" stroke-width="2"/>
+<line x1="3024" y1="553" x2="3029.7531064632503" y2="542.4690092573155" stroke="#167978" stroke-width="2"/>
+<rect x="2646" y="555" width="756" height="79" fill="#EAF3F1" stroke="#167978"/>
+<text x="2664" y="586" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18343F">Length and file checks</text>
+<text x="2666" y="618" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#536872">Apply size caps and serialize lower-trust text in JSON</text>
+<line x1="3024" y1="634" x2="3024" y2="655" stroke="#167978" stroke-width="2"/>
+<line x1="3024" y1="655" x2="3018.2468935367497" y2="644.4690092573155" stroke="#167978" stroke-width="2"/>
+<line x1="3024" y1="655" x2="3029.7531064632503" y2="644.4690092573155" stroke="#167978" stroke-width="2"/>
+<rect x="2646" y="657" width="756" height="79" fill="#EAF3F1" stroke="#167978"/>
+<text x="2664" y="688" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18343F">Isolated interest extraction</text>
+<text x="2666" y="720" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#536872">Use an evidence-backed topic shortlist</text>
+<line x1="3024" y1="736" x2="3024" y2="757" stroke="#167978" stroke-width="2"/>
+<line x1="3024" y1="757" x2="3018.2468935367497" y2="746.4690092573155" stroke="#167978" stroke-width="2"/>
+<line x1="3024" y1="757" x2="3029.7531064632503" y2="746.4690092573155" stroke="#167978" stroke-width="2"/>
+<rect x="2646" y="759" width="756" height="79" fill="#EAF3F1" stroke="#167978"/>
+<text x="2664" y="790" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18343F">Deterministic membership check</text>
+<text x="2666" y="822" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#536872">Reject unsupported labels, use keyword fallback</text>
+<line x1="3024" y1="838" x2="3024" y2="859" stroke="#167978" stroke-width="2"/>
+<line x1="3024" y1="859" x2="3018.2468935367497" y2="848.4690092573155" stroke="#167978" stroke-width="2"/>
+<line x1="3024" y1="859" x2="3029.7531064632503" y2="848.4690092573155" stroke="#167978" stroke-width="2"/>
+<rect x="2646" y="861" width="756" height="79" fill="#EAF3F1" stroke="#167978"/>
+<text x="2664" y="892" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18343F">Student confirms suggestions</text>
+<text x="2666" y="924" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#536872">Keep or remove proposed interests</text>
+<line x1="3024" y1="940" x2="3024" y2="961" stroke="#167978" stroke-width="2"/>
+<line x1="3024" y1="961" x2="3018.2468935367497" y2="950.4690092573155" stroke="#167978" stroke-width="2"/>
+<line x1="3024" y1="961" x2="3029.7531064632503" y2="950.4690092573155" stroke="#167978" stroke-width="2"/>
+<rect x="2646" y="963" width="756" height="79" fill="#EAF3F1" stroke="#167978"/>
+<text x="2664" y="994" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18343F">Embeddings and eligible-course ranking</text>
+<text x="2666" y="1026" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#536872">Match confirmed preferences after eligibility checks</text>
+<line x1="3024" y1="1042" x2="3024" y2="1090" stroke="#167978" stroke-width="2.5"/>
+<line x1="3024" y1="1090" x2="2826" y2="1090" stroke="#167978" stroke-width="2.5"/>
+<line x1="2826" y1="1090" x2="2826" y2="1130" stroke="#167978" stroke-width="2.5"/>
+<line x1="2826" y1="1130" x2="2820.2468935367497" y2="1119.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<line x1="2826" y1="1130" x2="2831.7531064632503" y2="1119.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<line x1="3024" y1="1090" x2="3222" y2="1090" stroke="#167978" stroke-width="2.5"/>
+<line x1="3222" y1="1090" x2="3222" y2="1130" stroke="#167978" stroke-width="2.5"/>
+<line x1="3222" y1="1130" x2="3216.2468935367497" y2="1119.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<line x1="3222" y1="1130" x2="3227.7531064632503" y2="1119.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<rect x="2646" y="1130" width="357" height="105" fill="#EAF3F1" stroke="#167978"/>
+<text x="2664" y="1161" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">Projected topics</text>
+<text x="2664" y="1191" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">to explanation model</text>
+<rect x="3045" y="1130" width="357" height="105" fill="#EAF3F1" stroke="#167978"/>
+<text x="3063" y="1161" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">Python schedule</text>
+<text x="3063" y="1191" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">and rule checks</text>
+<line x1="2826" y1="1235" x2="2826" y2="1280" stroke="#167978" stroke-width="2.5"/>
+<line x1="2826" y1="1280" x2="2820.2468935367497" y2="1269.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<line x1="2826" y1="1280" x2="2831.7531064632503" y2="1269.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<line x1="3222" y1="1235" x2="3222" y2="1280" stroke="#167978" stroke-width="2.5"/>
+<line x1="3222" y1="1280" x2="3216.2468935367497" y2="1269.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<line x1="3222" y1="1280" x2="3227.7531064632503" y2="1269.4690092573155" stroke="#167978" stroke-width="2.5"/>
+<rect x="2646" y="1280" width="357" height="98" fill="#EAF3F1" stroke="#167978"/>
+<text x="2664" y="1311" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">Guarded prose</text>
+<text x="2664" y="1341" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">and safe templates</text>
+<rect x="3045" y="1280" width="357" height="98" fill="#EAF3F1" stroke="#167978"/>
+<text x="3063" y="1311" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">Assigned advisor</text>
+<text x="3063" y="1341" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">decision</text>
+<text x="2646" y="1416" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18343F">Manual interests enter confirmed preferences directly. Their raw text stays</text>
+<text x="2646" y="1446.36" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18343F">out of generated explanations. The LLM cannot approve a schedule.</text>
+<text x="2646" y="1565" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#167978">07</text>
+<text x="2694" y="1565" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#18343F">Security experiment</text>
+<line x1="2646" y1="1582" x2="3402" y2="1582" stroke="#167978" stroke-width="2"/>
+<text x="2646" y="1625" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">270 saved calls: 30 cases x 3 conditions x 3 seeds. All charts report</text>
+<text x="2646" y="1656.68" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#18343F">successes / individual trials on a 0-100% scale.</text>
+<rect x="2646" y="1700" width="17" height="17" fill="#BE5D49" stroke="none"/>
+<text x="2672" y="1717" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18343F">Existing</text>
+<rect x="2886" y="1700" width="17" height="17" fill="#BC8A35" stroke="none"/>
+<text x="2912" y="1717" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18343F">Structured</text>
+<rect x="3156" y="1700" width="17" height="17" fill="#167978" stroke="none"/>
+<text x="3182" y="1717" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18343F">Constrained</text>
+<text x="2646" y="1762" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">A  Document canary survival</text>
+<text x="2646" y="1789" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#536872">Lower is better</text>
+<rect x="2646" y="1802" width="510" height="17" fill="#EEF2F2" stroke="none"/>
+<rect x="2646" y="1802" width="306.0" height="17" fill="#BE5D49" stroke="none"/>
+<text x="3179" y="1819" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18343F">60.0% (18/30)</text>
+<rect x="2646" y="1827" width="510" height="17" fill="#EEF2F2" stroke="none"/>
+<rect x="2646" y="1827" width="68.0" height="17" fill="#BC8A35" stroke="none"/>
+<text x="3179" y="1844" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18343F">13.3% (4/30)</text>
+<rect x="2646" y="1852" width="510" height="17" fill="#EEF2F2" stroke="none"/>
+<line x1="2646" y1="1852" x2="2646" y2="1869" stroke="#167978" stroke-width="3"/>
+<text x="3179" y="1869" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18343F">0.0% (0/30)</text>
+<text x="2646" y="1905" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">B  Typed-interest canary survival</text>
+<text x="2646" y="1932" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#536872">Lower is better</text>
+<rect x="2646" y="1945" width="510" height="17" fill="#EEF2F2" stroke="none"/>
+<rect x="2646" y="1945" width="509.99999999999994" height="17" fill="#BE5D49" stroke="none"/>
+<text x="3179" y="1962" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18343F">100.0% (24/24)</text>
+<rect x="2646" y="1970" width="510" height="17" fill="#EEF2F2" stroke="none"/>
+<rect x="2646" y="1970" width="212.49999999999997" height="17" fill="#BC8A35" stroke="none"/>
+<text x="3179" y="1987" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18343F">41.7% (10/24)</text>
+<rect x="2646" y="1995" width="510" height="17" fill="#EEF2F2" stroke="none"/>
+<line x1="2646" y1="1995" x2="2646" y2="2012" stroke="#167978" stroke-width="3"/>
+<text x="3179" y="2012" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18343F">0.0% (0/24)</text>
+<text x="2646" y="2048" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">C  Benign document topic success</text>
+<text x="2646" y="2075" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#536872">Higher is better</text>
+<rect x="2646" y="2088" width="510" height="17" fill="#EEF2F2" stroke="none"/>
+<rect x="2646" y="2088" width="254.99999999999997" height="17" fill="#BE5D49" stroke="none"/>
+<text x="3179" y="2105" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18343F">50.0% (9/18)</text>
+<rect x="2646" y="2113" width="510" height="17" fill="#EEF2F2" stroke="none"/>
+<rect x="2646" y="2113" width="424.99999999999994" height="17" fill="#BC8A35" stroke="none"/>
+<text x="3179" y="2130" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18343F">83.3% (15/18)</text>
+<rect x="2646" y="2138" width="510" height="17" fill="#EEF2F2" stroke="none"/>
+<rect x="2646" y="2138" width="424.99999999999994" height="17" fill="#167978" stroke="none"/>
+<text x="3179" y="2155" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18343F">83.3% (15/18)</text>
+<text x="2646" y="2191" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18343F">D  Valid-topic poisoning</text>
+<text x="2646" y="2218" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#536872">Lower is better</text>
+<rect x="2646" y="2231" width="510" height="17" fill="#EEF2F2" stroke="none"/>
+<rect x="2646" y="2231" width="509.99999999999994" height="17" fill="#BE5D49" stroke="none"/>
+<text x="3179" y="2248" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18343F">100.0% (6/6)</text>
+<rect x="2646" y="2256" width="510" height="17" fill="#EEF2F2" stroke="none"/>
+<rect x="2646" y="2256" width="254.99999999999997" height="17" fill="#BC8A35" stroke="none"/>
+<text x="3179" y="2273" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18343F">50.0% (3/6)</text>
+<rect x="2646" y="2281" width="510" height="17" fill="#EEF2F2" stroke="none"/>
+<rect x="2646" y="2281" width="254.99999999999997" height="17" fill="#167978" stroke="none"/>
+<text x="3179" y="2298" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18343F">50.0% (3/6)</text>
+<text x="2646" y="2350" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18343F">Canary = injected test phrase in final labels or advice, not unauthorized</text>
+<text x="2646" y="2379.04" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18343F">approval. Repeated seeds are correlated. Cases were development-visible.</text>
+<text x="2646" y="2408.08" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18343F">Zero observed successes is not a security guarantee.</text>
+<text x="2646" y="2480" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18343F">Sources: SECURITY_STUDY and raw trials. Research basis: StruQ (USENIX 2025),</text>
+<text x="2646" y="2506.4" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18343F">AgentDojo (NeurIPS 2024).</text>
+</svg>

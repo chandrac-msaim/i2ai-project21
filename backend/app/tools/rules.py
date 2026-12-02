@@ -12,7 +12,18 @@ from app.services.terms import TermStatus, registration_status
 
 
 def validate_schedule(db: Session, schedule: CandidateSchedule, today: date) -> list[CheckResult]:
-    """All 7 checks on a candidate schedule (see app.rules.engine)."""
+    """Evaluate a proposed schedule against the database-backed academic rules.
+
+    Args:
+        db: Application-managed database session with current catalog and rule settings.
+        schedule: CandidateSchedule containing student, term and proposed course/section items.
+        today: Explicit evaluation date used for registration-term checks.
+    Returns:
+        CheckResult records describing passes, blocking failures and advisor-review issues.
+    Side effects:
+        None. Validation neither submits nor approves a plan. Respect each result's
+        blocking status; do not equate an advisory flag with an automatic rejection.
+    """
     return _validate_schedule(db, schedule, today)
 
 

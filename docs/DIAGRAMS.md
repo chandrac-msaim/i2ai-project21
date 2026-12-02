@@ -372,6 +372,7 @@ erDiagram
   STUDENT_INTERESTS {
     bigint interest_id PK
     text student_id FK
+    text category
     text label
     text source
     text status

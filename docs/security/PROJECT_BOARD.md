@@ -6,7 +6,10 @@ This kanban-style snapshot records this milestone's work. It was created during 
 does **not** establish that a board was used throughout the semester. Link the actual semester board and
 dated card history before presenting that requirement as satisfied. Do not invent historical activity.
 
-Semester board: `[PROJECT_BOARD_URL]` · Hosted app: `[HOSTED_APP_URL]`
+Final-handoff update on 2 Dec: the [actual semester board](https://github.com/users/Eveaowu/projects/1/views/1)
+is publicly accessible. [Dated issue evidence and its limits](../submission/FINAL_DELIVERABLE.md#semester-board)
+are recorded separately; this historical snapshot remains a security-milestone record.
+External app hosting remains unverified. `http://localhost:5173` is the local demo, not an external URL.
 
 | Done | In progress / owner confirmation | To do |
 |---|---|---|

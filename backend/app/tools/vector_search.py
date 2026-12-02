@@ -114,7 +114,18 @@ class CoursePair(BaseModel):
 
 
 def course_similarities(db: Session, course_codes: Sequence[str]) -> list[CoursePair]:
-    """Cosine similarity of every pair of the given courses (to skip near-duplicate suggestions)."""
+    """Compare course pairs to help avoid near-duplicate elective recommendations.
+
+    Args:
+        db: Application-managed PostgreSQL/pgvector session.
+        course_codes: Bounded candidate course identifiers already selected by the controller.
+    Returns:
+        CoursePair records with cosine similarity for pairs that have stored embeddings.
+        Pairs with missing embeddings do not appear in the result.
+    Side effects:
+        None. This is course-to-course diversity evidence, not interest matching or
+        an eligibility check. It cannot authorize a course or an advisor decision.
+    """
     rows = db.execute(text("""
         SELECT a.course_code AS ca, b.course_code AS cb, 1 - (a.embedding <=> b.embedding) AS sim
         FROM courses a JOIN courses b ON a.course_code < b.course_code

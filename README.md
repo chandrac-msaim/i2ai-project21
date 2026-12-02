@@ -2,17 +2,31 @@
 
 An agentic academic-advising prototype for **[CLIENT]**, developed in the CMU MS in AI Systems Management program.
 Students confirm interests, receive a rule-checked draft for the next term, edit it, and submit it to their assigned
-advisor. **Rules decide, AI suggests, only an advisor approves.** Client identity is withheld in this report.
+advisor. **Rules decide, AI suggests, only an advisor approves.** The report uses a neutral client label; the team-approved poster carries the Gray DI name.
 
 ## Team
 
-Replace the explicitly permitted placeholders below with verified names, profile links and short professional bios before submission.
-
-| Author / GitHub | Professional bio |
+| Author and GitHub profile | Professional bio and project contribution |
 |---|---|
-| [TEAM_MEMBER_1](https://github.com/GITHUB_USERNAME_1) | [Name; program/affiliation; relevant background; verified project contributions] |
-| [TEAM_MEMBER_2](https://github.com/GITHUB_USERNAME_2) | [Name; program/affiliation; relevant background; verified project contributions] |
-| [TEAM_MEMBER_3](https://github.com/GITHUB_USERNAME_3) | [Name; program/affiliation; relevant background; verified project contributions] |
+| [Anqi Chen](https://github.com/AnqiChenCAQ) | Member of the CMU Intro to AI project team in the MS in AI Systems Management program. Contributed course-section data preparation, student/advisor workflow testing and review, client demonstration materials, and the final poster and lifecycle explanation. |
+| [Chandra Chandra](https://github.com/chandrac-msaim) | Member of the CMU Intro to AI project team in the MS in AI Systems Management program. Contributed course data, the advising application and database implementation, and the client-requested improvements to schedule explanations, capacity, personalization and advisor review. |
+| [Evelyn Shen](https://github.com/Eveaowu) | Member of the CMU Intro to AI project team in the MS in AI Systems Management program. Contributed student/advisor data preparation and the semester project board, and collaborated on poster preparation and the explanation of the five workflows. |
+| [Joe He](https://github.com/joehe2232) | Member of the CMU Intro to AI project team in the MS in AI Systems Management program. Contributed program-requirement data, agent security controls, research synthesis, the 270-call local-model study and its demonstration guide. |
+
+## Final poster and review materials
+
+- [Final three-panel poster PDF](docs/poster/poster.pdf), 48 x 36 inches.
+- [Three print panels](docs/poster/print-panels.pdf): left 12 x 36, center 24 x 36, right 12 x 36 inches. Print at actual size after checking the physical board.
+- [Editable poster SVG](docs/poster/poster-editable.svg).
+- [Submission and rubric evidence guide](docs/submission/FINAL_DELIVERABLE.md).
+- [Reusable advising demonstration skill and templates](skills/advising-demo/skill.md).
+- [Semester kanban board](https://github.com/users/Eveaowu/projects/1/views/1).
+
+![Final poster preview](docs/poster/poster-preview.png)
+
+The poster preserves the complete schedule lifecycle and security-defense flow. Its four experiment charts all
+report individual trials with numerator/denominator labels. The older study figure's first two panels use
+case-level aggregation; those denominators are intentionally different. The raw evidence is the same.
 
 ## Core concept and business relevance
 
@@ -76,6 +90,37 @@ Each agent run permits at most one LLM call. Timeouts, bounded output tokens and
 Ollama is unavailable. Known student/advisor names and email addresses are redacted before model calls; this is
 **partial redaction**, not comprehensive anonymization. A local provider avoids external prompt transmission only
 when its configured endpoint is local. Selecting `LLM_PROVIDER=claude` sends prompts to an external service.
+
+## Technical requirements and implementation evidence
+
+| Requirement | Implementation and evidence |
+|---|---|
+| Agentic workflow | [Agent base](backend/app/agents/base.py) and [build pipeline](backend/app/agents/pipeline.py) coordinate plan, decide, check, save and explain; schedule repair is bounded. |
+| Pretrained models | MiniLM embeddings support matching; local Qwen 2.5 3B supports extraction and prose. No model was trained or fine-tuned for this project. |
+| Custom agent tools | [Tool registry](backend/app/tools/__init__.py), per-agent allow-lists and documented functions provide constrained access to records, catalog, validation and decisions; examples below. |
+| Reusable skill or templates | [Advising demo skill](skills/advising-demo/skill.md), preflight checklist and run-record template are new handoff materials for future demonstrations. They do not replace the Python runtime controller. |
+| Evaluation | [Dated application validation](docs/submission/evidence/validation-2026-11-29.json), regression tests, seven generated risk cases, and [270-call security evidence](docs/security/results/summary.json). |
+| Data protection and simulation | Synthetic student records, deterministic seed data, schema checks, partial name/email redaction and local-model option. [Data provenance and quality](docs/submission/FINAL_DELIVERABLE.md#data-provenance-and-quality). |
+| Safety and responsible AI | Academic rules, authorization, confirmation, output constraints and fallback templates. [Security study](docs/security/SECURITY_STUDY.md) and responsible AI discussion below describe residual risks. |
+| With and without guardrails | [Live comparison](docs/security/DEMO_GUIDE.md) and original study compare Existing, Structured and Constrained paths using the same corpus. |
+
+The overview lists eight demonstration items; the rubric groups them as seven technical requirements.
+The table exposes each item separately so none is lost in that grouping.
+
+### Examples of custom tools
+
+| Tool | Purpose and constraint |
+|---|---|
+| `get_program_requirements` | Read the configured degree requirements for a known track. |
+| `get_student_history` | Read academic history and progress for the requested student. |
+| `get_confirmed_interests` | Read confirmed preferences, rather than treating unconfirmed extraction as a decision. |
+| `course_similarities` | Compare candidate course pairs to avoid near-duplicate recommendations. |
+| `validate_schedule` | Return deterministic academic checks for a proposed schedule. |
+| `save_risk_flags` | Persist the rules-derived risk output for a schedule. |
+| `apply_decision` | Apply an authorized advisor decision through the schedule lifecycle. |
+
+Tools are Python functions with docstrings. `Agent.call_tool` enforces each agent's allow-list.
+The LLM is deliberately not given arbitrary tool selection, database credentials or approval authority.
 
 ## Agent security milestone
 
@@ -150,7 +195,7 @@ fields are authoritative. Valid-topic poisoning, incomplete catalogue data and s
 **Privacy and consent.** This demo uses synthetic student records. Real resumes can include addresses, phone numbers,
 other people's names and sensitive facts that current redaction misses. Define consent, retention/deletion, log access
 and any external-provider agreement before using real records. The existing name scrubber does not establish legal
-compliance. Public documentation uses `[CLIENT]` until publication permission is confirmed.
+compliance. The README uses a neutral client label. The team-approved final poster carries the Gray DI name; any wider publication still requires the applicable client permission.
 
 **Fairness and inclusion.** Popularity may reinforce historical choices. The small, mostly English topic vocabulary
 can miss uncommon fields and multilingual interests. Manual input remains available; security should not ban ordinary
@@ -164,7 +209,7 @@ existing size/time/token caps are only partial protection.
 
 ## What's next?
 
-- **Before submission:** fill team bios/profile links, supply the actual hosted app and semester board links, and rehearse the live demo.
+- **Before submission:** verify a genuinely external app URL, confirm the receiving repository/branch, and rehearse the live app and code demos. Team profiles, the poster and the semester board are linked above.
 - **Before public hosting:** configure HTTPS, a strong JWT secret, protected model/database/email services, restricted DB roles,
   request/login limits, PDF isolation, secure sessions, and a documented privacy/retention policy. Existing demo defaults are local development settings.
 - **Security evaluation:** add held-out multilingual and defense-aware attacks, catalogue/previous-state poisoning, semantic
@@ -181,11 +226,11 @@ existing size/time/token caps are only partial protection.
 | Milestone requirement | Evidence / status |
 |---|---|
 | Comprehensive README, concept visuals, narrow scope, responsible AI, recent scholarly reference | This report, diagrams, measured figure, and research references below |
-| Author profiles and proper bios | Explicit placeholders requested by the team; replace before submission |
+| Author profiles and proper bios | Four verified names, public profile links and project-focused bios in Team |
 | Runnable live demo | Existing portal; `scripts/demo_agents.py`; new `scripts/evaluate_security.py` three-call demo |
-| Externally hosted app with agentic capabilities | Multi-step runnable app exists locally. **Hosted URL: http://localhost:5173**. |
-| Semester kanban board | **Semester board URL: https://github.com/users/Eveaowu/projects/1/views/1**. [Milestone board snapshot](docs/security/PROJECT_BOARD.md) records current work; it does not prove semester-long board use |
-| Client confidentiality | `[CLIENT]` placeholder in this report and new study artifacts; use only synthetic records during demos |
+| Externally hosted app with agentic capabilities | Local demo: `http://localhost:5173`. **External deployment URL not yet verified. Localhost is not external hosting.** |
+| Semester kanban board | [Actual semester board](https://github.com/users/Eveaowu/projects/1/views/1), publicly reviewed on 2 Dec. It contains dated meeting, data, development, feedback, poster and presentation issues. [Evidence and limitations](docs/submission/FINAL_DELIVERABLE.md#semester-board) |
+| Poster and client presentation | [Poster PDF](docs/poster/poster.pdf), [print panels](docs/poster/print-panels.pdf) and [editable SVG](docs/poster/poster-editable.svg); use synthetic records during demos |
 
 The app was developed with generative-AI coding assistance (prior README: Claude Code; this security milestone: Codex),
 with code review, measured experiments and regression checks. New evaluation fixtures, guards and plots are original
@@ -226,6 +271,8 @@ A laptop with 16 GB RAM is comfortable.
 
 - [Degree Pathway Advisor](#degree-pathway-advisor)
   - [Team](#team)
+  - [Final poster and review materials](#final-poster-and-review-materials)
+  - [Technical requirements and implementation evidence](#technical-requirements-and-implementation-evidence)
   - [Core concept and business relevance](#core-concept-and-business-relevance)
   - [Narrow project scope](#narrow-project-scope)
   - [Project details and agentic behavior](#project-details-and-agentic-behavior)
@@ -463,8 +510,9 @@ cd ../frontend
 npm test                                     # frontend tests
 ```
 
-Verified on November 27, 2026: **387 backend tests passed**, including both live-Ollama tests and 20 new security
-regressions; **25 frontend tests passed**; `npm run build` passed. Backend validation used a separate freshly seeded
+Latest application-code validation on November 29, 2026 at `8f8547b`: **398 backend tests passed**, **35 frontend tests passed**, and the production build passed. Seven risk examples generated successfully, and a fresh three-call security case (`d10`) reproduced the output-gate fallback. [Validation record](docs/submission/evidence/validation-2026-11-29.json).
+
+Earlier security-milestone validation on November 27, 2026: **387 backend tests passed**, including both live-Ollama tests and 20 new security regressions; **25 frontend tests passed**; `npm run build` passed. Backend validation used a separate freshly seeded
 database, leaving the existing application database intact. Existing SQLAlchemy deprecation and short development-JWT-key
 warnings remain; replace the development secret before hosting. [Validation record](docs/security/results/validation.json).
 
