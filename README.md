@@ -23,12 +23,12 @@ Use synthetic files only; demo visitors share the sample records. Mailpit stays 
 
 ## Team
 
-| Author and GitHub profile | Professional bio and project contribution |
+| Author and GitHub profile | Brief bio |
 |---|---|
-| [Anqi Chen](https://github.com/AnqiChenCAQ) | Member of the CMU Intro to AI project team in the MS in AI Systems Management program. Contributed course-section data preparation, student/advisor workflow testing and review, client demonstration materials, and the final poster and lifecycle explanation. |
-| [Chandra Chandra](https://github.com/chandrac-msaim) | Member of the CMU Intro to AI project team in the MS in AI Systems Management program. Contributed course data, the advising application and database implementation, and the client-requested improvements to schedule explanations, capacity, personalization and advisor review. |
-| [Evelyn Shen](https://github.com/Eveaowu) | Member of the CMU Intro to AI project team in the MS in AI Systems Management program. Contributed student/advisor data preparation and the semester project board, and collaborated on poster preparation and the explanation of the five workflows. |
-| [Joe He](https://github.com/joehe2232) | Member of the CMU Intro to AI project team in the MS in AI Systems Management program. Contributed program-requirement data, agent security controls, research synthesis, the 270-call local-model study and its demonstration guide. |
+| [Anqi Chen](https://github.com/AnqiChenCAQ) | Graduate student in Carnegie Mellon University's MS in AI Systems Management program and a member of Intro to AI Team 21. |
+| [Chandra Chandra](https://github.com/chandrac-msaim) | Graduate student in Carnegie Mellon University's MS in AI Systems Management program and a member of Intro to AI Team 21. |
+| [Evelyn Shen](https://github.com/Eveaowu) | Graduate student in Carnegie Mellon University's MS in AI Systems Management program and a member of Intro to AI Team 21. |
+| [Joe He](https://github.com/joehe2232) | Graduate student in Carnegie Mellon University's MS in AI Systems Management program and a member of Intro to AI Team 21. |
 
 ## Final poster and review materials
 
