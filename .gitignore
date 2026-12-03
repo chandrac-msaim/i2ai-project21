@@ -3,11 +3,14 @@
 .env.*
 !.env.example
 
-# --- Documentation: publish only the README and the diagrams ---
+# --- Documentation and reusable handoff materials ---
 *.md
 !/README.md
 !/docs/DIAGRAMS.md
 !/docs/security/*.md
+!/docs/submission/*.md
+!/skills/advising-demo/*.md
+!/skills/advising-demo/templates/*.md
 docs/diagrams.html
 
 # --- Python ---

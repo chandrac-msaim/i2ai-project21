@@ -1,7 +1,7 @@
 # Gray DI Degree Pathway Advisor — Design Notes
 
 > Living design document. Come back to this file before each work session.
-> Last updated: 10 Nov 2026 (review fixes and regression tests) · Status: **Step 2 done · M1–M9b done · 367 backend tests (365 without the two live LLM tests) + 25 frontend tests pass**
+> Final handoff update: 2 Dec 2026. M10 client-feedback changes are implemented. Latest application validation: **398 backend tests and 35 frontend tests passed on 29 Nov 2026**, with a successful frontend build. Earlier milestone counts below are historical. See [final-deliverable evidence](submission/FINAL_DELIVERABLE.md).
 >
 > Working rule: after every step, this file is updated (diagrams included as Mermaid) and downloaded to the project's `docs\DESIGN.md`.
 
@@ -1029,6 +1029,7 @@ erDiagram
   STUDENT_INTERESTS {
     bigint interest_id PK
     text student_id FK
+    text category
     text label
     text source
     text status

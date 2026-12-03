@@ -1,0 +1,25 @@
+{
+  "date_local": "2026-12-02",
+  "public_url": "https://zinc-parking-float-forever.trycloudflare.com",
+  "reason": "Previous temporary tunnel was removed by provider; renewed before generating submission PDF.",
+  "checks": [
+    {
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/students/me/dashboard",
+      "status": 200
+    }
+  ],
+  "result": "passed",
+  "scope": "Availability, health, synthetic login and dashboard only. Historical full workflow evidence is not relabeled as a new run."
+}

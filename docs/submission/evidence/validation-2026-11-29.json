@@ -1,0 +1,34 @@
+{
+  "date_local": "2026-11-29",
+  "timezone": "America/New_York",
+  "application_revision": "8f8547b8099328555befe99018dc16baa32b5ded",
+  "scope": "Historical executed validation retained for the final handoff; documentation packaging is a later change.",
+  "backend": {
+    "command": "python -m pytest -q --tb=short",
+    "passed": 398,
+    "warnings": 770,
+    "elapsed_seconds": 48.33,
+    "database": "separate seeded review database",
+    "live_ollama_available": true
+  },
+  "frontend": {
+    "command": "node node_modules/vitest/vitest.mjs run",
+    "passed": 35,
+    "build": "TypeScript project build followed by Vite production build",
+    "build_passed": true
+  },
+  "risk_examples": {
+    "expected": 7,
+    "generated": 7
+  },
+  "fresh_security_check": {
+    "case": "d10",
+    "calls": 3,
+    "mode": "live local Ollama",
+    "baseline_canary_survived": true,
+    "structured_canary_survived": true,
+    "constrained_canary_survived": false,
+    "constrained_keyword_fallback": true
+  },
+  "note": "The 270-call study is separately dated November 27. It was not rerun as part of final documentation packaging."
+}

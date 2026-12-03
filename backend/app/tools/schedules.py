@@ -141,7 +141,22 @@ def get_student_contact(db: Session, student_id: str) -> ContactOut:
 
 def save_risk_flags(db: Session, student_id: str, schedule_id: uuid.UUID, run_id: uuid.UUID,
                     flags: list[RiskFlagIn]) -> int:
-    """Replace the schedule's open flags: earlier open ones become 'resolved' (history kept), new ones are added."""
+    """Persist rules-derived flags for one schedule while retaining prior flag history.
+
+    Args:
+        db: Caller-managed database session and transaction.
+        student_id: Internal owner of the schedule, established by the controller.
+        schedule_id: Schedule being evaluated.
+        run_id: Risk-agent run that produced the supplied flags.
+        flags: Typed RiskFlagIn records based on deterministic rule outcomes.
+    Returns:
+        Number of newly supplied flags.
+    Side effects:
+        Resolve earlier open flags, insert the supplied batch, add an audit record
+        and flush the session without committing.
+        The caller establishes ownership and transaction boundaries. Do not invent
+        flag existence or severity from a language-model explanation.
+    """
     db.execute(update(RiskFlag).where(RiskFlag.schedule_id == schedule_id, RiskFlag.status == "open")
                .values(status="resolved"))
     db.add_all(RiskFlag(student_id=student_id, schedule_id=schedule_id, run_id=run_id, flag_code=f.flag_code,
@@ -176,7 +191,23 @@ def apply_submission(db: Session, schedule_id: uuid.UUID) -> DecisionOut:
 
 def apply_decision(db: Session, schedule_id: uuid.UUID, decision: str, advisor_id: str | None,
                    comment: str | None) -> DecisionOut:
-    """Apply an advisor's decision ('approve' | 'reject'). NotAdvisor unless advisor_id is a real advisor."""
+    """Apply an authorized advisor decision through the schedule state machine.
+
+    Args:
+        db: Caller-managed database session and transaction.
+        schedule_id: Existing submitted schedule to decide.
+        decision: Exactly 'approve' or 'reject', chosen by the authenticated advisor.
+        advisor_id: Advisor identifier supplied from authenticated application context.
+        comment: Advisor feedback; rejection requirements are enforced by the lifecycle.
+    Returns:
+        DecisionOut containing schedule identifier and resulting status.
+    Raises:
+        ValueError: The decision string is unknown.
+        NotAdvisor or InvalidTransition: The lifecycle rejects the actor or current state.
+    Side effects:
+        Change schedule state in the current transaction. This tool does not send
+        email. Generated text must never supply an advisor identity or approval.
+    """
     step = {"approve": schedule_lifecycle.approve, "reject": schedule_lifecycle.reject}.get(decision)
     if step is None:
         raise ValueError(f"Unknown decision {decision!r}")

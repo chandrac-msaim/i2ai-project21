@@ -6,7 +6,12 @@ This kanban-style snapshot records this milestone's work. It was created during 
 does **not** establish that a board was used throughout the semester. Link the actual semester board and
 dated card history before presenting that requirement as satisfied. Do not invent historical activity.
 
-Semester board: `[PROJECT_BOARD_URL]` · Hosted app: `[HOSTED_APP_URL]`
+Final-handoff update on 2 Dec: the [actual semester board](https://github.com/users/Eveaowu/projects/1/views/1)
+is publicly accessible. [Dated issue evidence and its limits](../submission/FINAL_DELIVERABLE.md#semester-board)
+are recorded separately; this historical snapshot remains a security-milestone record.
+Temporary external access was verified on 2 Dec: [public demo](https://zinc-parking-float-forever.trycloudflare.com).
+The host computer must stay online. See [scope and limitations](../submission/PUBLIC_DEMO.md);
+this does not establish permanent cloud hosting.
 
 | Done | In progress / owner confirmation | To do |
 |---|---|---|
