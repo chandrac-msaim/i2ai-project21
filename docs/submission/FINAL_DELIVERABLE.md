@@ -15,7 +15,7 @@ outside the prototype scope.
 - Research, methods and raw results: [security study](../security/SECURITY_STUDY.md).
 - Future-use skill and templates: [advising-demo](../../skills/advising-demo/skill.md).
 - Semester board: [i2ai GrayDI Project](https://github.com/users/Eveaowu/projects/1/views/1).
-- [Temporary public HTTPS demo](https://skirts-nominated-string-abstract.trycloudflare.com); [setup and limits](PUBLIC_DEMO.md).
+- [Temporary public HTTPS demo](https://zinc-parking-float-forever.trycloudflare.com); [setup and limits](PUBLIC_DEMO.md).
 - Local development app: `http://localhost:5173`; local email inbox: `http://localhost:8025`.
 
 **Temporary external access was verified on 2 Dec 2026.** The real application is reachable through the linked

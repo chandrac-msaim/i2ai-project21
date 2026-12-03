@@ -2,7 +2,7 @@
 
 Public HTTPS entry point, started and verified on 2 Dec 2026:
 
-**https://skirts-nominated-string-abstract.trycloudflare.com**
+**https://zinc-parking-float-forever.trycloudflare.com**
 
 This is a Cloudflare Quick Tunnel to the presenter's running Mac, not a permanent cloud deployment.
 Keep the computer powered, online and awake, with Docker, Ollama, the demo server and tunnel running.

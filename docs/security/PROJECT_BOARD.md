@@ -9,7 +9,7 @@ dated card history before presenting that requirement as satisfied. Do not inven
 Final-handoff update on 2 Dec: the [actual semester board](https://github.com/users/Eveaowu/projects/1/views/1)
 is publicly accessible. [Dated issue evidence and its limits](../submission/FINAL_DELIVERABLE.md#semester-board)
 are recorded separately; this historical snapshot remains a security-milestone record.
-Temporary external access was verified on 2 Dec: [public demo](https://skirts-nominated-string-abstract.trycloudflare.com).
+Temporary external access was verified on 2 Dec: [public demo](https://zinc-parking-float-forever.trycloudflare.com).
 The host computer must stay online. See [scope and limitations](../submission/PUBLIC_DEMO.md);
 this does not establish permanent cloud hosting.
 

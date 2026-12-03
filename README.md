@@ -6,7 +6,7 @@ advisor. **Rules decide, AI suggests, only an advisor approves.** The report use
 
 ## Public demo
 
-**Open the application: [https://skirts-nominated-string-abstract.trycloudflare.com](https://skirts-nominated-string-abstract.trycloudflare.com)**
+**Open the application: [https://zinc-parking-float-forever.trycloudflare.com](https://zinc-parking-float-forever.trycloudflare.com)**
 
 Verified on **2 Dec 2026**. This is the real application over a **temporary HTTPS tunnel** to the presenter's
 computer, with a separate synthetic-data database. Keep the host computer powered, online and awake, and leave
@@ -245,7 +245,7 @@ existing size/time/token caps are only partial protection.
 | Comprehensive README, concept visuals, narrow scope, responsible AI, recent scholarly reference | This report, diagrams, measured figure, and research references below |
 | Author profiles and proper bios | Four verified names, public profile links and project-focused bios in Team |
 | Runnable live demo | Existing portal; `scripts/demo_agents.py`; new `scripts/evaluate_security.py` three-call demo |
-| Externally accessible app with agentic capabilities | [Temporary live HTTPS demo](https://skirts-nominated-string-abstract.trycloudflare.com), verified 2 Dec. Host computer must remain running. This is not a permanent cloud deployment; confirm the course hosting requirement. [Details](docs/submission/PUBLIC_DEMO.md) |
+| Externally accessible app with agentic capabilities | [Temporary live HTTPS demo](https://zinc-parking-float-forever.trycloudflare.com), verified 2 Dec. Host computer must remain running. This is not a permanent cloud deployment; confirm the course hosting requirement. [Details](docs/submission/PUBLIC_DEMO.md) |
 | Semester kanban board | [Actual semester board](https://github.com/users/Eveaowu/projects/1/views/1), publicly reviewed on 2 Dec. It contains dated meeting, data, development, feedback, poster and presentation issues. [Evidence and limitations](docs/submission/FINAL_DELIVERABLE.md#semester-board) |
 | Poster and client presentation | [Poster PDF](docs/poster/poster.pdf), [print panels](docs/poster/print-panels.pdf) and [editable SVG](docs/poster/poster-editable.svg); use synthetic records during demos |
 
